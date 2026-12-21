@@ -1,46 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://zahedshaikh.vercel.app/</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://zahedshaikh.vercel.app/projects.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://zahedshaikh.vercel.app/projects/healixai-case-study.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://zahedshaikh.vercel.app/projects/customer-segmentation-case-study.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://zahedshaikh.vercel.app/projects/fraud-detection-case-study.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://zahedshaikh.vercel.app/projects/resume-screener-case-study.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
+  <url><loc>https://zahedshaikh.vercel.app/</loc></url>
+  <url><loc>https://zahedshaikh.vercel.app/projects.html</loc></url>
+  <url><loc>https://zahedshaikh.vercel.app/projects/healixai-case-study.html</loc></url>
+  <url><loc>https://zahedshaikh.vercel.app/projects/resume-screener-case-study.html</loc></url>
+  <url><loc>https://zahedshaikh.vercel.app/projects/fraud-detection-case-study.html</loc></url>
+  <url><loc>https://zahedshaikh.vercel.app/projects/customer-segmentation-case-study.html</loc></url>
 </urlset>

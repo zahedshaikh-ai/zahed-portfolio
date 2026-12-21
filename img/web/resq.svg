@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480"><defs>
+<radialGradient id="space"><stop stop-color="#293541"/><stop offset="1" stop-color="#030507"/></radialGradient>
+<linearGradient id="metal" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#8495ac"/><stop offset=".6" stop-color="#eef6ff"/><stop offset="1" stop-color="#445063"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#cadcf6" opacity=".2"/></pattern>
+</defs><rect width="480" height="480" fill="url(#space)"/>
+<g stroke="url(#metal)" fill="none"><g transform="translate(240 260) scale(1 .51) rotate(45)">
+<rect x="-90" y="-90" width="292" height="292" rx="12" fill="#151c24" stroke-width="4"/><rect x="-118" y="-118" width="292" height="292" rx="12" fill="#151c24" stroke-width="4"/><rect x="-146" y="-146" width="292" height="292" rx="12" fill="#151c24" stroke-width="4"/>
+<rect x="-146" y="-146" width="292" height="292" rx="12" fill="url(#grid)"/>
+<path stroke="#a2b2c3" opacity=".55" transform="translate(0 0)" d="M-144 -110Q-75 -130 -40 -86T75 -70L144 -120"/><path stroke="#a2b2c3" opacity=".55" transform="translate(0 7)" d="M-144 -110Q-75 -130 -40 -86T75 -70L144 -120"/><path stroke="#a2b2c3" opacity=".55" transform="translate(0 14)" d="M-144 -110Q-75 -130 -40 -86T75 -70L144 -120"/><path stroke="#a2b2c3" opacity=".55" transform="translate(0 21)" d="M-144 -110Q-75 -130 -40 -86T75 -70L144 -120"/><path stroke="#a2b2c3" opacity=".55" transform="translate(0 28)" d="M-144 -110Q-75 -130 -40 -86T75 -70L144 -120"/><path stroke="#a2b2c3" opacity=".55" transform="translate(0 35)" d="M-144 -110Q-75 -130 -40 -86T75 -70L144 -120"/><path stroke="#a2b2c3" opacity=".55" transform="translate(0 42)" d="M-144 -110Q-75 -130 -40 -86T75 -70L144 -120"/><path stroke="#a2b2c3" opacity=".55" transform="translate(0 49)" d="M-144 -110Q-75 -130 -40 -86T75 -70L144 -120"/><path stroke="#a2b2c3" opacity=".55" transform="translate(0 56)" d="M-144 -110Q-75 -130 -40 -86T75 -70L144 -120"/><path stroke="#a2b2c3" opacity=".55" transform="translate(0 63)" d="M-144 -110Q-75 -130 -40 -86T75 -70L144 -120"/>
+<path d="M-120 145L-42 65L-58 -4L38 -42L146 8M-24 -146L38 -42L44 146" stroke-width="4" stroke="#d5e5ff"/>
+</g><g stroke="#a9c9ee"><ellipse cx="240" cy="256" rx="86" ry="41"/><ellipse cx="240" cy="256" rx="54" ry="24" stroke-width="3"/></g>
+<path d="M240 249 Q172 169 172 135A68 68 0 1 1 308 135Q308 169 240 249Z" fill="url(#metal)" stroke-width="3"/>
+<circle cx="240" cy="136" r="33" fill="#0b1118" stroke-width="6"/>
+<path d="M240 119V153M223 136H257" stroke="#fff" stroke-width="8"/></g></svg>

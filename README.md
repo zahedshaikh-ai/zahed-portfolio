@@ -1,56 +1,15 @@
-# 👋 Hi, I'm Zahed Shaikh
+# Zahed Shaikh · AI/ML Engineer
 
-🚀 AI Engineer building real-world intelligent systems
+I’m studying artificial intelligence and machine learning and building web applications to explore practical uses of AI. My [portfolio](https://zahedshaikh.vercel.app/) includes projects, research presentations, internships and education.
 
----
+- **HealixAI** explores symptom assessment and conversational AI for education. My NTPC 2026 paper presentation focused on leakage-aware evaluation.
+- **ResQ AI** is a disaster information prototype. **Zaelix AI** explores agent workflows for communication.
+- **AI Resume Ranking System**, **Fraud Message Detection System** and **Customer Segmentation** cover document ranking, text classification and K-Means clustering.
 
-## 🧠 About Me
+## Local preview
 
-I focus on building AI systems that are not just accurate — but actually useful.
+Run `node src/build.mjs` and then `node src/preview.mjs`. Open [localhost](http://127.0.0.1:4173/).
 
-Currently working on **HealixAI**, an AI-powered health diagnosis system designed to solve real user problems.
+See the [portfolio update guide](PORTFOLIO_UPDATE_GUIDE.md) for content, assets, tests and deployment.
 
----
-
-## 🔥 Featured Projects
-
-### 🩺 HealixAI – AI Health Diagnosis System
-
-* Predicts diseases from symptoms with confidence scores
-* Focused on usability, not just model accuracy
-* Includes intelligent UI + intent-aware interaction
-
-### 📊 Customer Segmentation (K-Means)
-
-* Unsupervised ML for grouping customers
-* Built with Python, Pandas, Scikit-learn
-
-### 🛡️ Fraud Detection System
-
-* Detects suspicious transactions using ML
-* Focus on real-world financial use cases
-
----
-
-## ⚙️ Tech Stack
-
-* Python
-* Machine Learning
-* TensorFlow
-* Pandas / NumPy
-* Streamlit / UI Systems
-
----
-
-## 🌐 Connect With Me
-
-* Portfolio: https://zahedshaikh.vercel.app
-* LinkedIn: https://www.linkedin.com/in/zahed-shaikh/
-* X: https://x.com/zahedshaikh_ai
-* Peerlist: https://peerlist.io/zahedshaikhai
-
----
-
-## 🎯 Current Focus
-
-Building impactful AI systems that solve real-world problems 🚀
+[GitHub](https://github.com/zahedshaikh-ai) · [LinkedIn](https://www.linkedin.com/in/zahed-shaikh/) · [Peerlist](https://peerlist.io/zahedshaikhai) · [X](https://x.com/zahedshaikh_ai) · [Reddit](https://www.reddit.com/user/Own_Replacement_7234/)
