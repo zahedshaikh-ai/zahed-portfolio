@@ -6,17 +6,17 @@
     <meta name="google-site-verification" content="VXLo4gLZeNDdngOj-u3l6BqsnrGMrJ6OXIa1nsyDUSk" />
     <link rel="icon" type="image/png" href="img/Zahed.png">
     
-    <title>Zahed Shaikh | AI/ML Engineer</title>
-    <meta name="description" content="AI/ML Engineer building real-world AI systems like HealixAI" />
-    <meta name="keywords" content="AI Engineer, Machine Learning, Python, Deep Learning, Zahed Shaikh" />
+    <title>Zahed Shaikh | AI/ML Engineer, AI Application Developer &amp; Researcher</title>
+    <meta name="description" content="Zahed Shaikh — AI/ML Engineer, AI Application Developer, and Researcher in Chhatrapati Sambhajinagar, Maharashtra, India. Building real-world AI systems including HealixAI." />
+    <meta name="keywords" content="Zahed Shaikh, AI/ML Engineer, AI Application Developer, Researcher, Machine Learning, Generative AI, Large Language Models, AI Agents, HealixAI" />
     <meta name="author" content="Zahed Shaikh" />
 
     <link rel="canonical" href="https://zahedshaikh.vercel.app/">
     <meta name="theme-color" content="#0f172a">
 
     <!-- Open Graph (LinkedIn / WhatsApp preview) -->
-    <meta property="og:title" content="Zahed Shaikh | AI/ML Engineer">
-    <meta property="og:description" content="AI/ML Engineer building real-world AI systems like HealixAI">
+    <meta property="og:title" content="Zahed Shaikh | AI/ML Engineer, AI Application Developer &amp; Researcher">
+    <meta property="og:description" content="AI/ML Engineer, AI Application Developer, and Researcher building real-world AI systems including HealixAI.">
     <meta property="og:image" content="https://zahedshaikh.vercel.app/img/zahed-preview-img.png">
     <meta property="og:url" content="https://zahedshaikh.vercel.app/">
     <meta property="og:type" content="website">
@@ -28,12 +28,9 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Zahed Shaikh | AI/ML Engineer">
-    <meta name="twitter:description" content="AI/ML Engineer building real-world AI systems like HealixAI">
+    <meta name="twitter:title" content="Zahed Shaikh | AI/ML Engineer, AI Application Developer &amp; Researcher">
+    <meta name="twitter:description" content="AI/ML Engineer, AI Application Developer, and Researcher building real-world AI systems including HealixAI.">
     <meta name="twitter:image" content="https://zahedshaikh.vercel.app/img/zahed-preview-img.png">
-
-    <!-- Performance -->
-    <link rel="preload" as="image" href="img/Zahed.png">
 
     <!-- Apple -->
     <link rel="apple-touch-icon" href="img/Zahed.png">
@@ -44,8 +41,35 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Zahed Shaikh",
+        "jobTitle": "AI/ML Engineer | AI Application Developer | Researcher",
+        "email": "mailto:zahed.dev.ai@gmail.com",
         "url": "https://zahedshaikh.vercel.app/",
         "image": "https://zahedshaikh.vercel.app/img/Zahed.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chhatrapati Sambhajinagar",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "International Centre of Excellence in Engineering and Management (ICEEM), Dr. Babasaheb Ambedkar Marathwada University"
+          },
+          {
+            "@type": "EducationalOrganization",
+            "name": "Marathwada Institute of Technology (MIT)"
+          }
+        ],
+        "knowsAbout": [
+          "Artificial Intelligence",
+          "Machine Learning",
+          "Generative AI",
+          "Large Language Models",
+          "AI Agents",
+          "Retrieval-Augmented Generation"
+        ],
+        "award": "Best Paper Presentation Award — IETE NTPC 2026 (HealixAI)",
         "sameAs": [
           "https://github.com/zahedshaikh-ai",
           "https://www.linkedin.com/in/zahed-shaikh/",
@@ -73,7 +97,6 @@
 
         * {
             margin: 0; padding: 0; box-sizing: border-box;
-            cursor: none !important;
         }
 
         body {
@@ -92,20 +115,6 @@
             z-index: -1; pointer-events: none;
         }
 
-        /* --- Rocket Scroll Tracker --- */
-        .scroll-tracker {
-            position: fixed; top: 0; right: 80px; height: 100vh; width: 1px;
-            background: rgba(255, 255, 255, 0.1); z-index: 999;
-            display: flex; flex-direction: column; align-items: center;
-        }
-        .rocket-ship {
-            position: absolute; bottom: 0; left: 50%;
-            transform: translateX(-50%) rotate(-45deg);
-            color: white; font-size: 18px;
-            transition: bottom 0.1s linear;
-            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
-        }
-
         /* --- Sidebar Navigation --- */
         .sidebar-nav {
             position: fixed; top: 50%; right: 20px; transform: translateY(-50%);
@@ -118,6 +127,12 @@
         }
         .sidebar-nav a:hover {
             color: white; background: rgba(255,255,255,0.1); transform: scale(1.1);
+        }
+        .sidebar-nav a.is-active {
+            color: white; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35);
+        }
+        .sidebar-nav a:focus-visible {
+            outline: 2px solid #ffffff; outline-offset: 3px;
         }
         .sidebar-nav a::after {
              content: attr(aria-label);
@@ -134,19 +149,6 @@
         
         .sidebar-divider {
             width: 40px; height: 1px; background: rgba(255,255,255,0.1); margin:10px 0;
-        }
-
-        /* --- Custom Cursor --- */
-        .cursor-dot {
-            position: fixed; top: 0; left: 0; width: 8px; height: 8px; 
-            background-color: white; border-radius: 50%; z-index: 9999; pointer-events: none;
-            transform: translate(-50%, -50%);
-        }
-        .cursor-outline {
-            position: fixed; top: 0; left: 0; width: 40px; height: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 50%; 
-            z-index: 9999; pointer-events: none; transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, background-color 0.2s;
         }
 
         /* --- Navigation --- */
@@ -441,8 +443,302 @@
         .timeline-item:hover { padding-left: 40px; border-left-color: white; }
         .t-date { font-family: 'Syne', sans-serif; color: var(--accent); font-size: 14px; margin-bottom: 5px; display: block; }
         .t-title { font-size: 24px; font-weight: 600; margin-bottom: 5px; }
-        .t-sub { font-size: 16px; color: rgba(255,255,255,0.6); margin-bottom: 15px; font-style: italic; }
-        .t-desc { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.5); max-width: 800px; }
+        .t-sub { font-size: 16px; color: rgba(255,255,255,0.72); margin-bottom: 15px; font-style: italic; }
+        .t-desc { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.68); max-width: 800px; }
+
+        /* Updated Profile, Section Jump Nav, Achievements & Resume Styles */
+        .section-nav-band {
+            padding: 20px 0 0;
+            position: relative;
+            z-index: 2;
+        }
+        .section-nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .section-nav-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-right: 6px;
+        }
+        .section-nav-link,
+        .pill-link,
+        .skills-control-btn {
+            font-family: 'Syne', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.88);
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 9px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s, border-color 0.3s;
+        }
+        .section-nav-link:hover,
+        .pill-link:hover,
+        .skills-control-btn:hover,
+        .skills-control-btn[aria-pressed="true"] {
+            background: white;
+            color: black;
+            border-color: white;
+        }
+        .skills-control-btn[hidden] {
+            display: none;
+        }
+
+        .section-nav-link:focus-visible,
+        .pill-link:focus-visible,
+        .skills-control-btn:focus-visible,
+        .content-section a:focus-visible,
+        .content-section button:focus-visible,
+        .skill-tag:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        .about-role {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        .about-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 800px;
+        }
+        .about-copy p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.75);
+        }
+        .interests-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 28px;
+            max-width: 800px;
+        }
+        .interest-chip {
+            padding: 6px 14px;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 50px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .timeline-points {
+            list-style: none;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 800px;
+        }
+        .timeline-points li {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.68);
+            padding-left: 16px;
+            position: relative;
+        }
+        .timeline-points li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+        .timeline-actions {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Achievements & Recognition */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+        }
+        .achievement-card {
+            border: 1px solid rgba(255,255,255,0.08);
+            background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.005));
+            border-radius: 12px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+        .achievement-card:hover {
+            border-color: rgba(255,255,255,0.28);
+            transform: translateY(-3px);
+        }
+        .achievement-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .achievement-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.18);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .achievement-cat {
+            font-family: 'Syne', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 50px;
+            padding: 5px 12px;
+        }
+        .achievement-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .achievement-meta {
+            font-size: 13px;
+            color: rgba(255,255,255,0.68);
+            margin-bottom: 14px;
+            font-family: 'Syne', sans-serif;
+        }
+        .achievement-desc {
+            font-size: 14px;
+            line-height: 1.65;
+            color: rgba(255,255,255,0.72);
+        }
+        .cert-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .cert-item {
+            border-left: 1px solid rgba(255,255,255,0.18);
+            padding-left: 14px;
+        }
+        .cert-provider {
+            font-family: 'Syne', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 3px;
+        }
+        .cert-title {
+            font-size: 14px;
+            color: rgba(255,255,255,0.88);
+            line-height: 1.4;
+        }
+        .achievement-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Skills Toolbar & Accessible Categorized View */
+        .skills-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .skills-toolbar .section-label {
+            margin-bottom: 0;
+        }
+        .skills-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skills-categorized-grid {
+            display: none;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+        .skills-categorized-grid.is-visible {
+            display: grid;
+        }
+        .skill-category-card {
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .skill-category-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+        .skill-category-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .skill-pill-static {
+            padding: 7px 14px;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 50px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+            background: rgba(255,255,255,0.03);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .timeline-item,
+            .achievement-card,
+            .skill-tag,
+            .section-nav-link,
+            .pill-link,
+            .skills-control-btn {
+                transition: none !important;
+            }
+            .achievement-card:hover,
+            .skill-tag:hover {
+                transform: none !important;
+            }
+        }
 
         /* Skills */
         /* Replaced Grid with Cloud Container */
@@ -455,7 +751,7 @@
             background: rgba(255, 255, 255, 0.02); /* Slight background to define area */
             border-radius: 20px;
             border: 1px solid rgba(255, 255, 255, 0.05);
-            display: flex; justify-content: left; align-items: left; /* Center watermark */
+            display: flex; justify-content: flex-start; align-items: flex-start; /* Center watermark */
         }
 
         .watermark-text {
@@ -523,19 +819,17 @@
         @media (max-width: 768px) {
             /* General */
             .container, nav, .footer-links { padding-left: 20px; padding-right: 20px; }
-            .scroll-tracker, .cursor-dot, .cursor-outline { display: none; }
-            * { cursor: auto !important; }
             .content-section, .work { padding: 60px 0; }
             
             /* Sidebar Nav -> Bottom Bar */
             .sidebar-nav {
                 top: auto; bottom: 0; right: 0; transform: none;
-                flex-direction: row; justify-content: space-evenly; width: 100%;
+                flex-direction: row; justify-content: space-evenly; align-items: center; gap: 4px; width: 100%;
                 background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); 
-                padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.1);
+                padding: 10px 4px; border-top: 1px solid rgba(255,255,255,0.1);
                 z-index: 9999;
             }
-            .sidebar-nav a { width: 35px; height: 35px; font-size: 16px; }
+            .sidebar-nav a { width: 32px; height: 32px; font-size: 14px; flex-shrink: 0; }
             .sidebar-divider { width: 1px; height: 20px; margin: 0; }
             .sidebar-nav a::after { display: none; }
             body { padding-bottom: 60px; } /* Space for bottom nav */
@@ -553,7 +847,16 @@
             .section-header h2 { font-size: clamp(2.5rem, 8vw, 4rem); }
             .timeline-item:hover { padding-left: 30px; }
             .t-title { font-size: 20px; }
-            #skills-cloud-container { height: 40vh; min-height: 400px; }
+            .achievements-grid,
+            .skills-categorized-grid { grid-template-columns: 1fr; }
+            .achievement-card { padding: 22px 18px; }
+            .section-nav-link,
+            .pill-link,
+            .skills-control-btn { padding: 8px 14px; font-size: 11px; }
+            .location-time { flex-wrap: wrap; justify-content: center; text-align: center; }
+            #skills-cloud-container { height: 52vh; min-height: 500px; }
+            .skill-tag { font-size: 11.5px; padding: 5px 10px; gap: 6px; }
+            .skill-tag i { font-size: 13px; }
 
             /* Footer */
             .cta-line { font-size: clamp(40px, 12vw, 100px); }
@@ -576,6 +879,7 @@
         <a href="#home" aria-label="Home"><i class="fas fa-home"></i></a>
         <a href="#about" aria-label="About"><i class="fas fa-user"></i></a>
         <a href="projects.html" aria-label="Work"><i class="fas fa-code"></i></a>
+        <a href="/resume" aria-label="Resume"><i class="fas fa-file-alt"></i></a>
         <a href="#contact" aria-label="Contact"><i class="fas fa-envelope"></i></a>
         
         <div class="sidebar-divider"></div>
@@ -596,13 +900,6 @@
     </div>
 
     <div id="webgl-container"></div>
-
-    <div class="scroll-tracker">
-        <div class="rocket-ship"><i class="fas fa-rocket"></i></div>
-    </div>
-
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
 
 
 
@@ -626,13 +923,44 @@
 
 
 
+        <!-- Section Navigation (outside protected landing page & Projects) -->
+        <div class="section-nav-band">
+            <div class="container">
+                <div class="section-nav-bar" role="navigation" aria-label="Portfolio sections">
+                    <a href="#about" class="section-nav-link">About</a>
+                    <a href="#experience-section" class="section-nav-link">Experience</a>
+                    <a href="#learning-section" class="section-nav-link">Education</a>
+                    <a href="#achievements" class="section-nav-link">Achievements</a>
+                    <a href="#skills-section" class="section-nav-link">Skills</a>
+                    <a href="/resume" class="section-nav-link">Resume</a>
+                    <a href="#contact" class="section-nav-link">Contact</a>
+                </div>
+            </div>
+        </div>
+
         <!-- About Me Section -->
         <section class="content-section" id="about">
             <div class="container">
                 <span class="section-label">[ About Me ]</span>
                 <div class="section-header">
                     <h2>Creating Intelligence,<br>Solving Problems.</h2>
-                    <p>I'm Zahed Shaikh, a passionate AI researcher and developer focused on machine learning, deep learning, and AI applications. My journey in technology began with a curiosity about how intelligent systems can transform industries and improve lives.</p>
+                    <p class="about-role">AI/ML Engineer | AI Application Developer | Researcher · Chhatrapati Sambhajinagar, Maharashtra, India</p>
+                    <div class="about-copy">
+                        <p>I am Zahed Shaikh, an Artificial Intelligence and Machine Learning engineering student, developer and researcher passionate about building intelligent applications and solving real-world problems through technology.</p>
+                        <p>My interests include Machine Learning, Generative AI, Large Language Models, AI Agents and intelligent automation. I have practical experience developing AI-powered applications, working with machine learning models and deploying software solutions.</p>
+                        <p>Through my Machine Learning Engineering internship at FlyRank AI and research activities, I have gained experience in data analysis, model evaluation and applied artificial intelligence.</p>
+                        <p>I received the Best Paper Presentation Award at NTPC 2026 for my research work on HealixAI. I am continuously expanding my technical knowledge and exploring opportunities to contribute to innovative AI solutions, research and collaborative technology development.</p>
+                    </div>
+                    <div class="interests-row" aria-label="Professional interests">
+                        <span class="interest-chip">Artificial Intelligence</span>
+                        <span class="interest-chip">Machine Learning</span>
+                        <span class="interest-chip">Generative AI</span>
+                        <span class="interest-chip">Large Language Models</span>
+                        <span class="interest-chip">AI Agents</span>
+                        <span class="interest-chip">Research</span>
+                        <span class="interest-chip">Software Development</span>
+                        <span class="interest-chip">Intelligent Automation</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -643,38 +971,154 @@
                 <span class="section-label">[ My Experience ]</span>
                 <div class="timeline-list">
                     <div class="timeline-item">
-                        <span class="t-date">Jul 2026 - Present</span>
+                        <span class="t-date">Remote · Jul 2026 – Oct 18, 2026 · Completed</span>
                         <h3 class="t-title">Machine Learning Engineering Intern</h3>
-                        <p class="t-sub">FlyRank AI</p>
-                        <p class="t-desc">Contributing to the development of AI-powered solutions by building and improving machine learning workflows. Working with Python, data preprocessing, model experimentation, and production-ready ML pipelines while collaborating with the engineering team. Gaining hands-on experience in developing scalable AI applications, writing clean and maintainable code, and applying industry best practices in machine learning.</p>
+                        <p class="t-sub">FlyRank AI · Mentors: Alen Malkoč, Mirza Ašćerić</p>
+                        <p class="t-desc">Worked on machine learning-based content freshness evaluation and practical data-driven modeling across real-world search analytics data.</p>
+                        <ul class="timeline-points">
+                            <li>Analyzed a dataset of approximately 30,000 records across 44 fields to evaluate content freshness and search performance.</li>
+                            <li>Developed and evaluated rule-based scoring approaches using staleness, click-through rate (CTR), and average search position; examined flagged content and declining performance.</li>
+                            <li>Applied data analysis, feature engineering, and model evaluation to practical ML tasks while maintaining an internship project repository.</li>
+                        </ul>
+                        <div class="timeline-actions">
+                            <a href="https://github.com/zahedshaikh-ai/zahed-flyrank-ml" target="_blank" rel="noopener noreferrer" class="pill-link" aria-label="View FlyRank AI Machine Learning repository on GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i> View Repository
+                            </a>
+                        </div>
                     </div>
                     <div class="timeline-item">
-                        <span class="t-date">Jul 2022 - Aug 2022</span>
+                        <span class="t-date">Chhatrapati Sambhajinagar, India · Jul 2022 – Aug 2022 · Completed</span>
                         <h3 class="t-title">Front-End Web Developer Intern</h3>
                         <p class="t-sub">Wainfo Technologies</p>
-                        <p class="t-desc">Designed and developed responsive web interfaces with a focus on usability and performance. Worked on implementing interactive UI components, improving website responsiveness, and maintaining clean, reusable code while collaborating with senior developers on real-world web development projects.</p>
+                        <p class="t-desc">Designed and developed responsive front-end interfaces using HTML, CSS, JavaScript, and Bootstrap with a focus on usability and performance, including an online shopping system featuring user authentication and product search.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Learning Section -->
+        <!-- Education Section -->
         <section class="content-section" id="learning-section">
             <div class="container">
-                <span class="section-label">[ My Learning ]</span>
+                <span class="section-label">[ Education &amp; Learning ]</span>
                 <div class="timeline-list">
                     <div class="timeline-item">
-                        <span class="t-date">2024 - 2027</span>
-                        <h3 class="t-title">Bachelor of Engineering (AI & ML)</h3>
-                        <p class="t-sub">International Centre of Excellence in Engineering and Management</p>
-                        <p class="t-desc">Focused on deep learning, NLP, and computer vision. Supplemented academic study with intensive online courses and hands-on projects using PyTorch, TensorFlow, and Hugging Face.</p>
+                        <span class="t-date">2024 – 2027 (Expected) · Pursuing</span>
+                        <h3 class="t-title">Bachelor of Engineering (B.E.) in Artificial Intelligence and Machine Learning</h3>
+                        <p class="t-sub">International Centre of Excellence in Engineering and Management (ICEEM) · Dr. Babasaheb Ambedkar Marathwada University (BAMU)</p>
+                        <p class="t-desc">Undergraduate engineering program focused on Artificial Intelligence, Machine Learning, Deep Learning, Natural Language Processing, Generative AI, and applied software systems.</p>
                     </div>
                     <div class="timeline-item">
-                        <span class="t-date">2020 - 2023</span>
-                        <h3 class="t-title">Diploma in Computer Science</h3>
-                        <p class="t-sub">Marathwada Institute of Technology (MIT)</p>
+                        <span class="t-date">2020 – 2023 · Completed</span>
+                        <h3 class="t-title">Diploma in Computer Engineering</h3>
+                        <p class="t-sub">Marathwada Institute of Technology (MIT), Polytechnic</p>
                         <p class="t-desc">Focused on software engineering fundamentals with hands-on projects in data structures, algorithms, and web development.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements & Recognition Section -->
+        <section class="content-section" id="achievements">
+            <div class="container">
+                <span class="section-label">[ Achievements &amp; Recognition ]</span>
+                <div class="section-header">
+                    <h2>Milestones &amp;<br>Recognition.</h2>
+                    <p>Verified awards, research presentations, internship completion, and continuous learning credentials.</p>
+                </div>
+                <div class="achievements-grid">
+                    <article class="achievement-card">
+                        <div>
+                            <div class="achievement-top">
+                                <span class="achievement-icon" aria-hidden="true"><i class="fas fa-trophy"></i></span>
+                                <span class="achievement-cat">Research &amp; Innovation</span>
+                            </div>
+                            <h3 class="achievement-title">Best Paper Presentation Award</h3>
+                            <p class="achievement-meta">IETE National Technical Paper Contest (NTPC 2026) · Oct 2, 2026 · HealixAI</p>
+                            <p class="achievement-desc">Received the Best Paper Presentation Award at NTPC 2026 for co-authored research on leakage-aware evaluation and feature-space analysis of symptom-based multiclass disease classification using HealixAI.</p>
+                        </div>
+                        <div class="achievement-actions">
+                            <a href="projects/healixai-case-study.html" class="pill-link" aria-label="View HealixAI research case study">
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i> View Research
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="achievement-card">
+                        <div>
+                            <div class="achievement-top">
+                                <span class="achievement-icon" aria-hidden="true"><i class="fas fa-file-alt"></i></span>
+                                <span class="achievement-cat">AI &amp; Machine Learning</span>
+                            </div>
+                            <h3 class="achievement-title">Research Paper Presentation</h3>
+                            <p class="achievement-meta">NTPC 2026 · Paper ID 313 · Track 3 · HealixAI</p>
+                            <p class="achievement-desc">Co-authored and presented &ldquo;Leakage-Aware Evaluation and Feature-Space Analysis of Symptom-Based Multiclass Disease Classification: A Case Study with Healix AI,&rdquo; auditing 4,920 records across 41 classes and evaluating seven classifiers across 304 unique symptom patterns.</p>
+                        </div>
+                        <div class="achievement-actions">
+                            <a href="projects/healixai-case-study.html" class="pill-link" aria-label="View HealixAI research case study">
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i> View Research
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="achievement-card">
+                        <div>
+                            <div class="achievement-top">
+                                <span class="achievement-icon" aria-hidden="true"><i class="fas fa-briefcase"></i></span>
+                                <span class="achievement-cat">Professional Experience</span>
+                            </div>
+                            <h3 class="achievement-title">Machine Learning Engineering Internship Completion</h3>
+                            <p class="achievement-meta">FlyRank AI · Completed Oct 18, 2026</p>
+                            <p class="achievement-desc">Successfully completed a Machine Learning Engineering internship involving data analysis across ~30,000 records, content freshness evaluation, feature engineering, and applied machine learning.</p>
+                        </div>
+                        <div class="achievement-actions">
+                            <a href="https://github.com/zahedshaikh-ai/zahed-flyrank-ml" target="_blank" rel="noopener noreferrer" class="pill-link" aria-label="View FlyRank AI Machine Learning repository on GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i> View Repository
+                            </a>
+                            <a href="#experience-section" class="pill-link">
+                                <i class="fas fa-briefcase" aria-hidden="true"></i> View Experience
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="achievement-card">
+                        <div>
+                            <div class="achievement-top">
+                                <span class="achievement-icon" aria-hidden="true"><i class="fas fa-award"></i></span>
+                                <span class="achievement-cat">Professional Development</span>
+                            </div>
+                            <h3 class="achievement-title">Certifications &amp; Professional Learning</h3>
+                            <ul class="cert-list">
+                                <li class="cert-item">
+                                    <span class="cert-provider">Anthropic</span>
+                                    <span class="cert-title">AI Fluency for Students</span>
+                                </li>
+                                <li class="cert-item">
+                                    <span class="cert-provider">IBM SkillsBuild</span>
+                                    <span class="cert-title">Introduction to Retrieval-Augmented Generation (RAG)</span>
+                                </li>
+                                <li class="cert-item">
+                                    <span class="cert-provider">IBM SkillsBuild</span>
+                                    <span class="cert-title">Ethical Considerations for Generative AI</span>
+                                </li>
+                                <li class="cert-item">
+                                    <span class="cert-provider">DeepLearning.AI</span>
+                                    <span class="cert-title">Introduction to Generative AI for Software Development</span>
+                                </li>
+                                <li class="cert-item">
+                                    <span class="cert-provider">DeepLearning.AI</span>
+                                    <span class="cert-title">Multi AI Agent Systems with CrewAI</span>
+                                </li>
+                                <li class="cert-item">
+                                    <span class="cert-provider">AWS</span>
+                                    <span class="cert-title">Essentials of Prompt Engineering</span>
+                                </li>
+                                <li class="cert-item">
+                                    <span class="cert-provider">Edunet Foundation</span>
+                                    <span class="cert-title">Green Skills and AI (seven-day program)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -682,9 +1126,89 @@
         <!-- Skills Section -->
         <section class="content-section" id="skills-section">
             <div class="container">
+                <div class="skills-toolbar">
+                    <span class="section-label">[ Technical Skills ]</span>
+                    <div class="skills-controls">
+                        <button type="button" class="skills-control-btn" id="toggle-skills-motion" aria-pressed="false">
+                            <i class="fas fa-pause" aria-hidden="true"></i> Pause Motion
+                        </button>
+                        <button type="button" class="skills-control-btn" id="toggle-skills-view" aria-pressed="false">
+                            <i class="fas fa-list" aria-hidden="true"></i> Categorized View
+                        </button>
+                    </div>
+                </div>
                 <!-- 3D Cloud Container -->
-                <div id="skills-cloud-container">
+                <div id="skills-cloud-container" role="region" aria-label="Interactive skills cloud">
                     <div class="watermark-text">MY SKILLS</div>
+                </div>
+                <!-- Accessible Categorized Skills View -->
+                <div id="skills-categorized-view" class="skills-categorized-grid" aria-label="Technical skills by category">
+                    <div class="skill-category-card">
+                        <h3 class="skill-category-title">Programming Languages</h3>
+                        <div class="skill-category-list">
+                            <span class="skill-pill-static">Python</span>
+                            <span class="skill-pill-static">JavaScript</span>
+                            <span class="skill-pill-static">TypeScript</span>
+                            <span class="skill-pill-static">SQL</span>
+                            <span class="skill-pill-static">C</span>
+                            <span class="skill-pill-static">C++</span>
+                            <span class="skill-pill-static">HTML5</span>
+                            <span class="skill-pill-static">CSS3</span>
+                        </div>
+                    </div>
+                    <div class="skill-category-card">
+                        <h3 class="skill-category-title">Artificial Intelligence &amp; Machine Learning</h3>
+                        <div class="skill-category-list">
+                            <span class="skill-pill-static">Machine Learning</span>
+                            <span class="skill-pill-static">Deep Learning</span>
+                            <span class="skill-pill-static">Natural Language Processing</span>
+                            <span class="skill-pill-static">Generative AI</span>
+                            <span class="skill-pill-static">Large Language Models</span>
+                            <span class="skill-pill-static">AI Agents</span>
+                            <span class="skill-pill-static">Retrieval-Augmented Generation</span>
+                            <span class="skill-pill-static">Prompt Engineering</span>
+                            <span class="skill-pill-static">Feature Engineering</span>
+                            <span class="skill-pill-static">Model Evaluation</span>
+                        </div>
+                    </div>
+                    <div class="skill-category-card">
+                        <h3 class="skill-category-title">Frameworks &amp; Libraries</h3>
+                        <div class="skill-category-list">
+                            <span class="skill-pill-static">Scikit-learn</span>
+                            <span class="skill-pill-static">Pandas</span>
+                            <span class="skill-pill-static">NumPy</span>
+                            <span class="skill-pill-static">TensorFlow</span>
+                            <span class="skill-pill-static">NLTK</span>
+                            <span class="skill-pill-static">Flask</span>
+                            <span class="skill-pill-static">Streamlit</span>
+                            <span class="skill-pill-static">LangChain</span>
+                            <span class="skill-pill-static">React</span>
+                            <span class="skill-pill-static">Next.js</span>
+                            <span class="skill-pill-static">Three.js</span>
+                        </div>
+                    </div>
+                    <div class="skill-category-card">
+                        <h3 class="skill-category-title">Databases, Cloud &amp; APIs</h3>
+                        <div class="skill-category-list">
+                            <span class="skill-pill-static">Supabase</span>
+                            <span class="skill-pill-static">PostgreSQL</span>
+                            <span class="skill-pill-static">SQLite</span>
+                            <span class="skill-pill-static">Vercel</span>
+                            <span class="skill-pill-static">Render</span>
+                            <span class="skill-pill-static">Gemini API</span>
+                        </div>
+                    </div>
+                    <div class="skill-category-card">
+                        <h3 class="skill-category-title">Developer Tools</h3>
+                        <div class="skill-category-list">
+                            <span class="skill-pill-static">Git</span>
+                            <span class="skill-pill-static">GitHub</span>
+                            <span class="skill-pill-static">VS Code</span>
+                            <span class="skill-pill-static">Docker</span>
+                            <span class="skill-pill-static">OpenAI Codex</span>
+                            <span class="skill-pill-static">Google Antigravity</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -695,7 +1219,7 @@
                 <span class="cta-line reveal-text" style="color:var(--accent)">THE FUTURE</span>
             </div>
             
-            <a href="https://calendar.app.google/okW6aag7DFm9AdXw7" target="_blank" class="qr-btn reveal-btn" id="qr-contact-btn">
+            <a href="https://calendar.app.google/okW6aag7DFm9AdXw7" target="_blank" rel="noopener noreferrer" class="qr-btn reveal-btn" id="qr-contact-btn">
                 <canvas id="qr-canvas"></canvas>
                 <div class="qr-content">
                     <span class="qr-text">CONTACT ME</span>
@@ -735,21 +1259,7 @@
     <script>
         const isMobile = window.innerWidth <= 768;
 
-        // --- 1. Custom Cursor Logic ---
-        if (!isMobile) {
-            const cursorDot = document.querySelector('.cursor-dot');
-            const cursorOutline = document.querySelector('.cursor-outline');
-
-            window.addEventListener('mousemove', (e) => {
-                const posX = e.clientX;
-                const posY = e.clientY;
-                cursorDot.style.left = `${posX}px`;
-                cursorDot.style.top = `${posY}px`;
-                cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 500, fill: "forwards" });
-            });
-        }
-
-        // --- 2. Three.js Asteroid Field ---
+        // --- 1. Three.js Asteroid Field ---
         const scene = new THREE.Scene();
         scene.fog = new THREE.FogExp2(0x050505, 0.035); 
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -810,18 +1320,7 @@
 
 
 
-        // --- 4. Rocket Scroll ---
-        const rocket = document.querySelector('.rocket-ship');
-        if(rocket) {
-            window.addEventListener('scroll', () => {
-                const totalHeight = document.body.scrollHeight - window.innerHeight;
-                const scrollPosition = window.scrollY;
-                const progress = (scrollPosition / totalHeight) * 100;
-                rocket.style.bottom = `calc(${progress}% + 10px)`;
-            });
-        }
-
-        // --- 5. Magnetic Buttons ---
+        // --- 4. Magnetic Buttons ---
         if (!isMobile) {
             const magneticBtns = document.querySelectorAll('.hero-btn, .contact-btn');
             magneticBtns.forEach(btn => {
@@ -1097,42 +1596,44 @@
 
 
         // --- 10. Scroll Animations for Content Sections ---
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const contentObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const section = entry.target;
-                    
-                    // Animate Headers
-                    const header = section.querySelector('.section-header');
-                    if(header) {
-                        gsap.fromTo(header, 
-                            { y: 50, opacity: 0 },
-                            { y: 0, opacity: 1, duration: 1, ease: 'power3.out' }
-                        );
-                    }
+                    if (!prefersReducedMotion && typeof gsap !== 'undefined') {
+                        // Animate Headers
+                        const header = section.querySelector('.section-header');
+                        if(header) {
+                            gsap.fromTo(header, 
+                                { y: 40, opacity: 0 },
+                                { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }
+                            );
+                        }
 
-                    // Animate Timeline Items
-                    const items = section.querySelectorAll('.timeline-item');
-                    if(items.length > 0) {
-                        gsap.fromTo(items,
-                            { x: -50, opacity: 0 },
-                            { x: 0, opacity: 1, duration: 0.8, stagger: 0.2, delay: 0.3, ease: 'power3.out' }
-                        );
-                    }
+                        // Animate Timeline Items
+                        const items = section.querySelectorAll('.timeline-item');
+                        if(items.length > 0) {
+                            gsap.fromTo(items,
+                                { x: -40, opacity: 0 },
+                                { x: 0, opacity: 1, duration: 0.8, stagger: 0.15, delay: 0.2, ease: 'power3.out' }
+                            );
+                        }
 
-                    // Animate Skills
-                    const skillCats = section.querySelectorAll('.skill-cat');
-                    if(skillCats.length > 0) {
-                        gsap.fromTo(skillCats,
-                            { y: 50, opacity: 0 },
-                            { y: 0, opacity: 1, duration: 0.8, stagger: 0.2, delay: 0.3, ease: 'back.out(1.7)' }
-                        );
+                        // Animate Achievement Cards
+                        const cards = section.querySelectorAll('.achievement-card');
+                        if(cards.length > 0) {
+                            gsap.fromTo(cards,
+                                { y: 30, opacity: 0 },
+                                { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, delay: 0.15, ease: 'power3.out' }
+                            );
+                        }
                     }
 
                     contentObserver.unobserve(section);
                 }
             });
-        }, { threshold: 0.2 });
+        }, { threshold: 0.15 });
 
         document.querySelectorAll('.content-section').forEach(section => {
             contentObserver.observe(section);
@@ -1143,50 +1644,138 @@
         // --- 11. Floating Bouncing Skills Logic ---
         const initFloatingSkills = () => {
             const container = document.getElementById('skills-cloud-container');
+            const categorizedView = document.getElementById('skills-categorized-view');
+            const motionBtn = document.getElementById('toggle-skills-motion');
+            const viewBtn = document.getElementById('toggle-skills-view');
             if(!container) return;
 
             const skills = [
-                { name: "Python", icon: "fab fa-python" },
-                { name: "JavaScript", icon: "fab fa-js" },
-                { name: "TypeScript", icon: "fab fa-js" },
-                { name: "SQL", icon: "fas fa-database" },
-                { name: "Bash", icon: "fas fa-terminal" },
-                { name: "TensorFlow", icon: "fas fa-brain" },
-                { name: "PyTorch", icon: "fas fa-fire" },
-                { name: "NLP", icon: "fas fa-language" },
-                { name: "OpenCV", icon: "fas fa-eye" },
-                { name: "RL", icon: "fas fa-robot" },
-                { name: "Git", icon: "fab fa-git-alt" },
-                { name: "Docker", icon: "fab fa-docker" },
-                { name: "AWS", icon: "fab fa-aws" },
-                { name: "Azure", icon: "fab fa-microsoft" },
-                { name: "NoSQL", icon: "fas fa-server" },
-                { name: "React", icon: "fab fa-react" },
-                { name: "Node.js", icon: "fab fa-node" },
-                { name: "Linux", icon: "fab fa-linux" },
-                { name: "HTML5", icon: "fab fa-html5" },
-                { name: "CSS3", icon: "fab fa-css3-alt" },
-                { name: "Three.js", icon: "fas fa-cube" }
+                { name: "Python", icon: "fab fa-python", cat: "Programming Languages" },
+                { name: "JavaScript", icon: "fab fa-js", cat: "Programming Languages" },
+                { name: "TypeScript", icon: "fas fa-code", cat: "Programming Languages" },
+                { name: "SQL", icon: "fas fa-database", cat: "Programming Languages" },
+                { name: "C", icon: "fas fa-terminal", cat: "Programming Languages" },
+                { name: "C++", icon: "fas fa-code", cat: "Programming Languages" },
+                { name: "HTML5", icon: "fab fa-html5", cat: "Programming Languages" },
+                { name: "CSS3", icon: "fab fa-css3-alt", cat: "Programming Languages" },
+                { name: "Machine Learning", icon: "fas fa-brain", cat: "AI & Machine Learning" },
+                { name: "Deep Learning", icon: "fas fa-project-diagram", cat: "AI & Machine Learning" },
+                { name: "Natural Language Processing", icon: "fas fa-language", cat: "AI & Machine Learning" },
+                { name: "Generative AI", icon: "fas fa-wand-magic-sparkles", cat: "AI & Machine Learning" },
+                { name: "Large Language Models", icon: "fas fa-comments", cat: "AI & Machine Learning" },
+                { name: "AI Agents", icon: "fas fa-robot", cat: "AI & Machine Learning" },
+                { name: "Retrieval-Augmented Generation", icon: "fas fa-search", cat: "AI & Machine Learning" },
+                { name: "Prompt Engineering", icon: "fas fa-comment-dots", cat: "AI & Machine Learning" },
+                { name: "Feature Engineering", icon: "fas fa-sliders-h", cat: "AI & Machine Learning" },
+                { name: "Model Evaluation", icon: "fas fa-chart-line", cat: "AI & Machine Learning" },
+                { name: "Scikit-learn", icon: "fas fa-cogs", cat: "Frameworks & Libraries" },
+                { name: "Pandas", icon: "fas fa-table", cat: "Frameworks & Libraries" },
+                { name: "NumPy", icon: "fas fa-square-root-alt", cat: "Frameworks & Libraries" },
+                { name: "TensorFlow", icon: "fas fa-network-wired", cat: "Frameworks & Libraries" },
+                { name: "NLTK", icon: "fas fa-font", cat: "Frameworks & Libraries" },
+                { name: "Flask", icon: "fas fa-flask", cat: "Frameworks & Libraries" },
+                { name: "Streamlit", icon: "fas fa-stream", cat: "Frameworks & Libraries" },
+                { name: "LangChain", icon: "fas fa-link", cat: "Frameworks & Libraries" },
+                { name: "React", icon: "fab fa-react", cat: "Frameworks & Libraries" },
+                { name: "Next.js", icon: "fas fa-layer-group", cat: "Frameworks & Libraries" },
+                { name: "Three.js", icon: "fas fa-cube", cat: "Frameworks & Libraries" },
+                { name: "Supabase", icon: "fas fa-bolt", cat: "Databases, Cloud & APIs" },
+                { name: "PostgreSQL", icon: "fas fa-database", cat: "Databases, Cloud & APIs" },
+                { name: "SQLite", icon: "fas fa-hdd", cat: "Databases, Cloud & APIs" },
+                { name: "Vercel", icon: "fas fa-cloud-upload-alt", cat: "Databases, Cloud & APIs" },
+                { name: "Render", icon: "fas fa-server", cat: "Databases, Cloud & APIs" },
+                { name: "Gemini API", icon: "fas fa-plug", cat: "Databases, Cloud & APIs" },
+                { name: "Git", icon: "fab fa-git-alt", cat: "Developer Tools" },
+                { name: "GitHub", icon: "fab fa-github", cat: "Developer Tools" },
+                { name: "VS Code", icon: "fas fa-code", cat: "Developer Tools" },
+                { name: "Docker", icon: "fab fa-docker", cat: "Developer Tools" },
+                { name: "OpenAI Codex", icon: "fas fa-terminal", cat: "Developer Tools" },
+                { name: "Google Antigravity", icon: "fas fa-rocket", cat: "Developer Tools" }
             ];
 
             const tags = [];
+            const cols = isMobile ? 3 : 6;
+            const rows = Math.ceil(skills.length / cols);
+            const cellW = Math.max(container.clientWidth, 300) / cols;
+            const cellH = Math.max(container.clientHeight, 360) / rows;
             
-            // Spawn Tags
-            skills.forEach(skill => {
+            // Spawn Tags evenly across a grid with gentle jitter
+            skills.forEach((skill, idx) => {
                 const tag = document.createElement('div');
                 tag.className = 'skill-tag';
-                tag.innerHTML = `<i class="${skill.icon}"></i> ${skill.name}`;
+                tag.setAttribute('tabindex', '0');
+                tag.setAttribute('aria-label', `${skill.name} (${skill.cat})`);
+                tag.innerHTML = `<i class="${skill.icon}" aria-hidden="true"></i> ${skill.name}`;
                 container.appendChild(tag);
+
+                const col = idx % cols;
+                const row = Math.floor(idx / cols);
+                const maxX = Math.max(10, container.clientWidth - tag.offsetWidth - 10);
+                const maxY = Math.max(10, container.clientHeight - tag.offsetHeight - 10);
+                const initialX = isMobile
+                    ? Math.random() * maxX
+                    : Math.min(maxX, Math.max(8, col * cellW + Math.random() * 24));
+                const initialY = Math.min(maxY, Math.max(8, row * cellH + Math.random() * 14));
                 
-                // Physics State
                 tags.push({
                     element: tag,
-                    x: Math.random() * (container.clientWidth - 100),
-                    y: Math.random() * (container.clientHeight - 40),
-                    vx: (Math.random() - 0.5) * (isMobile ? 0.8 : 1.5),
-                    vy: (Math.random() - 0.5) * (isMobile ? 0.8 : 1.5),
+                    x: initialX,
+                    y: initialY,
+                    vx: (Math.random() - 0.5) * (isMobile ? 0.65 : 1.1),
+                    vy: (Math.random() - 0.5) * (isMobile ? 0.65 : 1.1),
                 });
+                tag.style.transform = `translate(${initialX}px, ${initialY}px)`;
             });
+
+            const clampTags = () => {
+                const width = container.clientWidth;
+                const height = container.clientHeight;
+                if (!width || !height) return;
+                tags.forEach(tag => {
+                    const elWidth = tag.element.offsetWidth;
+                    const elHeight = tag.element.offsetHeight;
+                    tag.x = Math.min(Math.max(0, tag.x), Math.max(0, width - elWidth));
+                    tag.y = Math.min(Math.max(0, tag.y), Math.max(0, height - elHeight));
+                    tag.element.style.transform = `translate(${tag.x}px, ${tag.y}px)`;
+                });
+            };
+            window.addEventListener('resize', clampTags);
+
+            let isPaused = prefersReducedMotion;
+            let showList = prefersReducedMotion;
+
+            const syncControls = () => {
+                if (motionBtn) {
+                    motionBtn.hidden = showList;
+                    motionBtn.setAttribute('aria-pressed', String(isPaused));
+                    motionBtn.innerHTML = isPaused
+                        ? '<i class="fas fa-play" aria-hidden="true"></i> Resume Motion'
+                        : '<i class="fas fa-pause" aria-hidden="true"></i> Pause Motion';
+                }
+                if (viewBtn && categorizedView) {
+                    viewBtn.setAttribute('aria-pressed', String(showList));
+                    viewBtn.innerHTML = showList
+                        ? '<i class="fas fa-cloud" aria-hidden="true"></i> Cloud View'
+                        : '<i class="fas fa-list" aria-hidden="true"></i> Categorized View';
+                    container.style.display = showList ? 'none' : 'flex';
+                    categorizedView.classList.toggle('is-visible', showList);
+                    if (!showList) clampTags();
+                }
+            };
+            syncControls();
+
+            if (motionBtn) {
+                motionBtn.addEventListener('click', () => {
+                    isPaused = !isPaused;
+                    syncControls();
+                });
+            }
+            if (viewBtn) {
+                viewBtn.addEventListener('click', () => {
+                    showList = !showList;
+                    syncControls();
+                });
+            }
 
             // Mouse Interaction
             let mouseX = -1000, mouseY = -1000;
@@ -1203,45 +1792,67 @@
 
             // Animation Loop
             const animate = () => {
-                const width = container.clientWidth;
-                const height = container.clientHeight;
+                if (!isPaused && !showList) {
+                    const width = container.clientWidth;
+                    const height = container.clientHeight;
 
-                tags.forEach(tag => {
-                    const elWidth = tag.element.offsetWidth;
-                    const elHeight = tag.element.offsetHeight;
+                    tags.forEach(tag => {
+                        const elWidth = tag.element.offsetWidth;
+                        const elHeight = tag.element.offsetHeight;
 
-                    // Update Position
-                    tag.x += tag.vx;
-                    tag.y += tag.vy;
+                        tag.x += tag.vx;
+                        tag.y += tag.vy;
 
-                    // Wall Bouncing
-                    if (tag.x <= 0) { tag.x = 0; tag.vx *= -1; }
-                    if (tag.x + elWidth >= width) { tag.x = width - elWidth; tag.vx *= -1; }
-                    if (tag.y <= 0) { tag.y = 0; tag.vy *= -1; }
-                    if (tag.y + elHeight >= height) { tag.y = height - elHeight; tag.vy *= -1; }
+                        if (tag.x <= 0) { tag.x = 0; tag.vx = Math.abs(tag.vx); }
+                        if (tag.x + elWidth >= width) { tag.x = Math.max(0, width - elWidth); tag.vx = -Math.abs(tag.vx); }
+                        if (tag.y <= 0) { tag.y = 0; tag.vy = Math.abs(tag.vy); }
+                        if (tag.y + elHeight >= height) { tag.y = Math.max(0, height - elHeight); tag.vy = -Math.abs(tag.vy); }
 
-                    // Mouse Repulsion (gentle push)
-                    const dx = tag.x + elWidth/2 - mouseX;
-                    const dy = tag.y + elHeight/2 - mouseY;
-                    const dist = Math.sqrt(dx*dx + dy*dy);
-                    if (dist < 150) {
-                        const force = (150 - dist) / 150;
-                        const angle = Math.atan2(dy, dx);
-                        tag.vx += Math.cos(angle) * force * 0.1;
-                        tag.vy += Math.sin(angle) * force * 0.1;
+                        const dx = tag.x + elWidth/2 - mouseX;
+                        const dy = tag.y + elHeight/2 - mouseY;
+                        const dist = Math.sqrt(dx*dx + dy*dy);
+                        if (dist > 0 && dist < 150) {
+                            const force = (150 - dist) / 150;
+                            const angle = Math.atan2(dy, dx);
+                            tag.vx += Math.cos(angle) * force * 0.1;
+                            tag.vy += Math.sin(angle) * force * 0.1;
+                        }
+
+                        const maxSpeed = isMobile ? 1.5 : 2.2;
+                        const speed = Math.sqrt(tag.vx*tag.vx + tag.vy*tag.vy);
+                        if(speed > maxSpeed) {
+                            tag.vx = (tag.vx / speed) * maxSpeed;
+                            tag.vy = (tag.vy / speed) * maxSpeed;
+                        }
+
+                        tag.element.style.transform = `translate(${tag.x}px, ${tag.y}px)`;
+                    });
+
+                    // Subtle separation pass to reduce pill stacking
+                    for (let i = 0; i < tags.length; i++) {
+                        const a = tags[i];
+                        const aw = a.element.offsetWidth;
+                        const ah = a.element.offsetHeight;
+                        for (let j = i + 1; j < tags.length; j++) {
+                            const b = tags[j];
+                            const bw = b.element.offsetWidth;
+                            const bh = b.element.offsetHeight;
+                            const ox = (aw + bw) / 2 + 6 - Math.abs((a.x + aw / 2) - (b.x + bw / 2));
+                            const oy = (ah + bh) / 2 + 6 - Math.abs((a.y + ah / 2) - (b.y + bh / 2));
+                            if (ox > 0 && oy > 0) {
+                                if (ox < oy) {
+                                    const dir = a.x <= b.x ? -1 : 1;
+                                    a.vx += dir * 0.04;
+                                    b.vx -= dir * 0.04;
+                                } else {
+                                    const dir = a.y <= b.y ? -1 : 1;
+                                    a.vy += dir * 0.04;
+                                    b.vy -= dir * 0.04;
+                                }
+                            }
+                        }
                     }
-
-                    // Apply Limit to Velocity (prevent going too crazy)
-                    const maxSpeed = 3;
-                    const speed = Math.sqrt(tag.vx*tag.vx + tag.vy*tag.vy);
-                    if(speed > maxSpeed) {
-                        tag.vx = (tag.vx / speed) * maxSpeed;
-                        tag.vy = (tag.vy / speed) * maxSpeed;
-                    }
-
-                    // Apply Style
-                    tag.element.style.transform = `translate(${tag.x}px, ${tag.y}px)`;
-                });
+                }
 
                 requestAnimationFrame(animate);
             };

@@ -24,7 +24,6 @@
 
         * {
             margin: 0; padding: 0; box-sizing: border-box;
-            cursor: none !important;
         }
 
         body {
@@ -41,20 +40,6 @@
         #webgl-container {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             z-index: -1; pointer-events: none;
-        }
-
-        /* --- Rocket Scroll Tracker --- */
-        .scroll-tracker {
-            position: fixed; top: 0; right: 80px; height: 100vh; width: 1px;
-            background: rgba(255, 255, 255, 0.1); z-index: 999;
-            display: flex; flex-direction: column; align-items: center;
-        }
-        .rocket-ship {
-            position: absolute; bottom: 0; left: 50%;
-            transform: translateX(-50%) rotate(-45deg);
-            color: white; font-size: 18px;
-            transition: bottom 0.1s linear;
-            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
         }
 
         /* --- Sidebar Navigation --- */
@@ -85,19 +70,6 @@
         
         .sidebar-divider {
             width: 40px; height: 1px; background: rgba(255,255,255,0.1); margin:10px 0;
-        }
-
-        /* --- Custom Cursor --- */
-        .cursor-dot {
-            position: fixed; top: 0; left: 0; width: 8px; height: 8px; 
-            background-color: white; border-radius: 50%; z-index: 9999; pointer-events: none;
-            transform: translate(-50%, -50%);
-        }
-        .cursor-outline {
-            position: fixed; top: 0; left: 0; width: 40px; height: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 50%; 
-            z-index: 9999; pointer-events: none; transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, background-color 0.2s;
         }
 
         /* --- Navigation --- */
@@ -333,8 +305,6 @@
             .container { padding-left: 20px; padding-right: 20px; }
             nav { padding: 20px 20px; }
             .logo { font-size: 18px; } /* Prevent overlap */
-            .scroll-tracker, .cursor-dot, .cursor-outline { display: none; }
-            * { cursor: auto !important; }
             .project-section { padding: 40px 0; }
             
             /* Sidebar Nav -> Bottom Bar */
@@ -440,8 +410,6 @@
 
     <!-- Background -->
     <div id="webgl-container"></div>
-    <div class="scroll-tracker"><div class="rocket-ship"><i class="fas fa-rocket"></i></div></div>
-    <div class="cursor-dot"></div><div class="cursor-outline"></div>
 
     <nav>
         <div class="logo">ZAHED SHAIKH</div>
@@ -596,21 +564,7 @@
     <script>
         const isMobile = window.innerWidth <= 768;
 
-        // --- 1. Custom Cursor ---
-        if (!isMobile) {
-            const cursorDot = document.querySelector('.cursor-dot');
-            const cursorOutline = document.querySelector('.cursor-outline');
-
-            window.addEventListener('mousemove', (e) => {
-                const posX = e.clientX;
-                const posY = e.clientY;
-                cursorDot.style.left = `${posX}px`;
-                cursorDot.style.top = `${posY}px`;
-                cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 500, fill: "forwards" });
-            });
-        }
-
-        // --- 2. Three.js Background (Asteroids) ---
+        // --- 1. Three.js Background (Asteroids) ---
         const scene = new THREE.Scene();
         scene.fog = new THREE.FogExp2(0x050505, 0.035); 
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -669,16 +623,7 @@
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        // --- 3. Rocket Scroll ---
-        const rocket = document.querySelector('.rocket-ship');
-        window.addEventListener('scroll', () => {
-            const totalHeight = document.body.scrollHeight - window.innerHeight;
-            const scrollPosition = window.scrollY;
-            const progress = (scrollPosition / totalHeight) * 100;
-            if(rocket) rocket.style.bottom = `calc(${progress}% + 10px)`;
-        });
-
-        // --- 4. Magnetic Buttons ---
+        // --- 3. Magnetic Buttons ---
         if (!isMobile) {
             const magneticBtns = document.querySelectorAll('.hero-btn, .contact-btn, .btn-action');
             magneticBtns.forEach(btn => {
