@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/img/Zahed.png">
+
+    <title>Resume | Zahed Shaikh</title>
+    <meta name="description" content="View and download the professional resume of Zahed Shaikh — AI/ML Engineer, AI Application Developer, and Researcher." />
+    <meta name="author" content="Zahed Shaikh" />
+    <link rel="canonical" href="https://zahedshaikh.vercel.app/resume">
+    <meta name="theme-color" content="#050505">
+
+    <meta property="og:title" content="Resume | Zahed Shaikh">
+    <meta property="og:description" content="View and download the professional resume of Zahed Shaikh — AI/ML Engineer, AI Application Developer, and Researcher.">
+    <meta property="og:image" content="https://zahedshaikh.vercel.app/img/zahed-preview-img.png">
+    <meta property="og:url" content="https://zahedshaikh.vercel.app/resume">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Pixelify+Sans:wght@400;500;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #050505;
+            --text: #ffffff;
+            --accent: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* --- Top Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 36px 120px 24px 60px;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Pixelify Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .top-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-nav-link {
+            font-family: 'Syne', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.72);
+            padding: 8px 14px;
+            border-radius: 50px;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .top-nav-link:hover {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .top-nav-link.is-active {
+            color: #050505;
+            background: #ffffff;
+            border-color: #ffffff;
+        }
+
+        /* --- Sidebar Navigation (Reused Portfolio Rail) --- */
+        .sidebar-nav {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .sidebar-nav a {
+            color: var(--accent);
+            font-size: 20px;
+            transition: all 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .sidebar-nav a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.08);
+        }
+
+        .sidebar-nav a.is-active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .sidebar-nav a::after {
+            content: attr(aria-label);
+            position: absolute;
+            right: 50px;
+            background: white;
+            color: black;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+
+        .sidebar-nav a:hover::after {
+            opacity: 1;
+        }
+
+        .sidebar-nav svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .sidebar-divider {
+            width: 40px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 10px 0;
+        }
+
+        /* --- Main Layout --- */
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            padding: 0 120px 0 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .resume-header {
+            padding: 24px 0 32px;
+            max-width: 1040px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .section-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 12px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+        }
+
+        .resume-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .resume-header h1 {
+            font-family: 'Pixelify Sans', sans-serif;
+            font-size: clamp(44px, 7vw, 84px);
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        .resume-subtitle {
+            margin-top: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pill-btn {
+            font-family: 'Syne', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 50px;
+            padding: 12px 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .pill-btn:hover {
+            background: #ffffff;
+            color: #050505;
+            border-color: #ffffff;
+        }
+
+        .pill-btn-primary {
+            background: #ffffff;
+            color: #050505;
+            border-color: #ffffff;
+        }
+
+        .pill-btn-primary:hover {
+            background: rgba(255, 255, 255, 0.85);
+            border-color: rgba(255, 255, 255, 0.85);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        /* --- Centered PDF Viewer --- */
+        .viewer-section {
+            padding-bottom: 64px;
+        }
+
+        .pdf-viewer-shell {
+            max-width: 1040px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.005));
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .pdf-frame {
+            width: 100%;
+            height: 82vh;
+            min-height: 680px;
+            max-height: 1120px;
+            border: 0;
+            display: block;
+            background: #141414;
+        }
+
+        .pdf-fallback {
+            padding: 40px 28px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .pdf-fallback-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #ffffff;
+        }
+
+        .pdf-fallback h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .pdf-fallback p {
+            max-width: 520px;
+            font-size: 14px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .pdf-caption {
+            padding: 12px 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .pdf-caption a {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* --- Footer --- */
+        .site-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 28px 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .location-time {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .location-time #local-time {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sidebar-nav a,
+            .top-nav-link,
+            .pill-btn {
+                transition: none !important;
+            }
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 20px 12px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .top-nav-links {
+                gap: 4px;
+            }
+
+            .top-nav-link {
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+
+            .container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .sidebar-nav {
+                top: auto;
+                bottom: 0;
+                right: 0;
+                transform: none;
+                flex-direction: row;
+                justify-content: space-evenly;
+                align-items: center;
+                gap: 4px;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                backdrop-filter: blur(10px);
+                padding: 10px 4px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                z-index: 9999;
+            }
+
+            .sidebar-nav a {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+                flex-shrink: 0;
+            }
+
+            .sidebar-divider {
+                width: 1px;
+                height: 20px;
+                margin: 0;
+            }
+
+            .sidebar-nav a::after {
+                display: none;
+            }
+
+            body {
+                padding-bottom: 64px;
+            }
+
+            .resume-header {
+                padding: 16px 0 24px;
+            }
+
+            .action-bar {
+                width: 100%;
+            }
+
+            .pill-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 13px 18px;
+            }
+
+            .pdf-fallback {
+                padding: 28px 18px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav aria-label="Primary navigation">
+        <a href="/" class="logo">ZAHED SHAIKH</a>
+        <div class="top-nav-links">
+            <a href="/" class="top-nav-link">Portfolio</a>
+            <a href="/projects.html" class="top-nav-link">Projects</a>
+            <a href="/resume" class="top-nav-link is-active" aria-current="page">Resume</a>
+        </div>
+    </nav>
+
+    <!-- Sidebar Navigation (Reused) -->
+    <div class="sidebar-nav" aria-label="Site and social navigation">
+        <a href="/" aria-label="Home"><i class="fas fa-home"></i></a>
+        <a href="/#about" aria-label="About"><i class="fas fa-user"></i></a>
+        <a href="/projects.html" aria-label="Work"><i class="fas fa-code"></i></a>
+        <a href="/resume" class="is-active" aria-current="page" aria-label="Resume"><i class="fas fa-file-alt"></i></a>
+        <a href="/#contact" aria-label="Contact"><i class="fas fa-envelope"></i></a>
+
+        <div class="sidebar-divider"></div>
+
+        <a href="https://github.com/zahedshaikh-ai" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/zahed-shaikh/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://x.com/ZahedShaik4205" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+            </svg>
+        </a>
+        <a href="https://peerlist.io/zahedshaikhai" target="_blank" rel="noopener noreferrer" aria-label="Peerlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 17.5V7.5H13C13.7956 7.5 14.5587 7.81607 15.1213 8.37868C15.6839 8.94129 16 9.70435 16 10.5C16 11.2956 15.6839 12.0587 15.1213 12.6213C14.5587 13.1839 13.7956 13.5 13 13.5H9"></path>
+                <path d="M12 3.25C19.4 3.25 21.25 5.1 21.25 12.5C21.25 19.9 19.4 21.75 12 21.75C4.6 21.75 2.75 19.9 2.75 12.5C2.75 5.1 4.6 3.25 12 3.25Z"></path>
+            </svg>
+        </a>
+    </div>
+
+    <main>
+        <div class="container">
+            <header class="resume-header">
+                <span class="section-label">[ Curriculum Vitae ]</span>
+                <div class="resume-header-top">
+                    <div>
+                        <h1>Resume</h1>
+                        <p class="resume-subtitle">Zahed Shaikh · AI/ML Engineer | AI Application Developer | Researcher</p>
+                    </div>
+                    <div class="action-bar">
+                        <a href="/resume/Zahed_Shaikh_Master_Resume.pdf" download="Zahed_Shaikh_Master_Resume.pdf" class="pill-btn pill-btn-primary" aria-label="Download Zahed Shaikh Master Resume PDF">
+                            <i class="fas fa-download" aria-hidden="true"></i> Download Resume
+                        </a>
+                        <a href="/resume/Zahed_Shaikh_Master_Resume.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn" aria-label="Open Zahed Shaikh Master Resume PDF in a new tab">
+                            <i class="fas fa-expand" aria-hidden="true"></i> Open Fullscreen
+                        </a>
+                        <a href="/" class="pill-btn" aria-label="Back to Portfolio homepage">
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Portfolio
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <section class="viewer-section" aria-label="Resume PDF Preview">
+                <div class="pdf-viewer-shell" id="pdf-viewer-shell">
+                    <noscript>
+                        <div class="pdf-fallback">
+                            <span class="pdf-fallback-icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></span>
+                            <h2>Open or Download Resume PDF</h2>
+                            <p>JavaScript is disabled or inline PDF preview is unavailable. Use the actions below to open or download the resume PDF directly.</p>
+                            <div class="action-bar">
+                                <a href="/resume/Zahed_Shaikh_Master_Resume.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-primary">
+                                    <i class="fas fa-expand" aria-hidden="true"></i> Open Fullscreen
+                                </a>
+                                <a href="/resume/Zahed_Shaikh_Master_Resume.pdf" download="Zahed_Shaikh_Master_Resume.pdf" class="pill-btn">
+                                    <i class="fas fa-download" aria-hidden="true"></i> Download Resume
+                                </a>
+                            </div>
+                        </div>
+                    </noscript>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-links">
+                <div>© 2026 Zahed Shaikh</div>
+                <div class="location-time">
+                    <span>📍 India •</span>
+                    <span id="local-time"></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const time = now.toLocaleTimeString("en-IN", {
+                timeZone: "Asia/Kolkata",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            });
+            const el = document.getElementById("local-time");
+            if (el) el.textContent = `${time} IST`;
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        const renderPdfViewer = () => {
+            const shell = document.getElementById("pdf-viewer-shell");
+            if (!shell) return;
+
+            const isMobileViewport = window.innerWidth <= 768;
+            const supportsInlinePdf = !isMobileViewport && (
+                typeof navigator.pdfViewerEnabled === "boolean"
+                    ? navigator.pdfViewerEnabled
+                    : true
+            );
+
+            if (supportsInlinePdf) {
+                if (!shell.querySelector(".pdf-frame")) {
+                    shell.innerHTML = `
+                        <iframe
+                            src="/resume/Zahed_Shaikh_Master_Resume.pdf#view=FitH"
+                            title="Zahed Shaikh Master Resume PDF Preview"
+                            class="pdf-frame"
+                        ></iframe>
+                        <div class="pdf-caption">
+                            <span>Zahed_Shaikh_Master_Resume.pdf</span>
+                            <span>Trouble viewing inline? <a href="/resume/Zahed_Shaikh_Master_Resume.pdf" target="_blank" rel="noopener noreferrer">Open Fullscreen</a> or <a href="/resume/Zahed_Shaikh_Master_Resume.pdf" download="Zahed_Shaikh_Master_Resume.pdf">Download PDF</a>.</span>
+                        </div>
+                    `;
+                }
+            } else {
+                if (!shell.querySelector(".pdf-fallback")) {
+                    shell.innerHTML = `
+                        <div class="pdf-fallback">
+                            <span class="pdf-fallback-icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></span>
+                            <h2>View or Download Resume PDF</h2>
+                            <p>Inline PDF preview is reserved for desktop browsers with built-in PDF support. Use <strong>Download Resume</strong> or <strong>Open Fullscreen</strong> above to view <code>Zahed_Shaikh_Master_Resume.pdf</code> in your device viewer.</p>
+                        </div>
+                    `;
+                }
+            }
+        };
+
+        renderPdfViewer();
+        window.addEventListener("resize", renderPdfViewer);
+    </script>
+</body>
+</html>

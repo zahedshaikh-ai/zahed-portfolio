@@ -1,270 +1,748 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050505">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/Zahed.png">
+    <title>Projects - Zahed Shaikh | AI/ML Engineer</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Pixelify+Sans:wght@400;500;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #050505;
+            --text: #ffffff;
+            --accent: #888888;
+        }
 
-<title>Selected Projects | Zahed Shaikh</title>
-<meta name="description" content="Explore machine learning, natural language processing, data science and AI web applications by Zahed Shaikh.">
-<meta name="author" content="Zahed Shaikh">
-<link rel="canonical" href="https://zahedshaikh.vercel.app/projects.html">
-<link rel="icon" type="image/png" href="/img/web/favicon.png">
-<link rel="apple-touch-icon" href="/img/web/apple.png">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://zahedshaikh.vercel.app/projects.html">
-<meta property="og:site_name" content="Zahed Shaikh Portfolio">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Selected Projects | Zahed Shaikh">
-<meta name="twitter:title" content="Selected Projects | Zahed Shaikh">
-<meta property="og:description" content="Explore machine learning, natural language processing, data science and AI web applications by Zahed Shaikh.">
-<meta name="twitter:description" content="Explore machine learning, natural language processing, data science and AI web applications by Zahed Shaikh.">
-<meta property="og:image" content="https://zahedshaikh.vercel.app/img/web/preview.jpg">
-<meta name="twitter:image" content="https://zahedshaikh.vercel.app/img/web/preview.jpg">
-<meta property="og:image:alt" content="Zahed Shaikh · AI/ML Engineer">
-<meta name="twitter:image:alt" content="Zahed Shaikh · AI/ML Engineer">
+        /* --- HIDE SCROLLBAR --- */
+        html { scrollbar-width: none; -ms-overflow-style: none; }
+        html::-webkit-scrollbar { display: none; }
 
-<link rel="preload" href="/assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
-<script defer src="/assets/site.js"></script>
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        
+        /* --- 3D Background Canvas --- */
+        #webgl-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none;
+        }
+
+        /* --- Sidebar Navigation --- */
+        .sidebar-nav {
+            position: fixed; top: 50%; right: 20px; transform: translateY(-50%);
+            display: flex; flex-direction: column; gap: 20px; z-index: 1000;
+        }
+        .sidebar-nav a {
+            color: var(--accent); font-size: 20px; transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative; display: flex; justify-content: center; align-items: center;
+            width: 40px; height: 40px; border-radius: 50%;
+        }
+        .sidebar-nav a:hover {
+            color: white; background: rgba(255,255,255,0.1); transform: scale(1.1);
+        }
+        .sidebar-nav a::after {
+             content: attr(aria-label);
+             position: absolute; right: 50px; 
+             background: white; color: black; padding: 4px 8px; border-radius: 4px;
+             font-size: 10px; font-weight: 700; text-transform: uppercase;
+             opacity: 0; pointer-events: none; transition: opacity 0.3s;
+             white-space: nowrap;
+        }
+        .sidebar-nav a:hover::after { opacity: 1; }
+        
+        /* Peerlist Icon SVG Styles */
+        .sidebar-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+        
+        .sidebar-divider {
+            width: 40px; height: 1px; background: rgba(255,255,255,0.1); margin:10px 0;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 40px 120px 40px 60px; position: fixed; width: 100%; top: 0;
+            z-index: 100; mix-blend-mode: difference;
+        }
+        .logo {
+            font-family: 'Pixelify Sans', sans-serif; font-size: 24px; 
+            font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+        }
+        .menu-btn { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- Layout --- */
+        main { position: relative; z-index: 10; }
+        .container { padding: 0 120px 0 60px; max-width: 1600px; margin: 0 auto; }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 80vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: flex-start; text-align: left;
+            padding-top: 100px;
+        }
+        .hero p.subtitle {
+            font-size: 16px; color: var(--accent); text-transform: uppercase; 
+            letter-spacing: 2px; margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-family: 'Pixelify Sans', sans-serif; font-size: clamp(40px, 8vw, 100px);
+            line-height: 1; margin-bottom: 30px;
+        }
+        .hero-text {
+            max-width: 700px; font-size: 1.1rem; line-height: 1.6; color: rgba(255,255,255,0.8);
+            margin-bottom: 40px;
+        }
+        .hero .btn-hero {
+            padding: 15px 30px; border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px; text-transform: uppercase; font-size: 12px;
+            background: transparent; color: white; transition: all 0.3s;
+        }
+        .hero .btn-hero:hover { background: white; color: black; }
+
+        /* --- Project Cards (Studio Style) --- */
+        .project-section { padding: 80px 0; }
+        
+        .project-card {
+            border: 1px solid rgba(255,255,255,0.06);
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            border-radius: 12px; overflow: hidden; margin-bottom: 60px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .project-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        
+        .project-media {
+            width: 100%; aspect-ratio: 16/9; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .project-media img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;
+        }
+        .project-card:hover .project-media img { transform: scale(1.05); }
+
+        .project-body { padding: 40px; }
+        .project-title {
+            font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700; margin-bottom: 20px;
+        }
+        .project-desc {
+            font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.6; max-width: 800px; margin-bottom: 30px;
+        }
+
+        .project-actions { display: flex; gap: 15px; }
+        .btn-action {
+            padding: 12px 24px; border-radius: 50px; font-size: 14px; font-weight: 600;
+            text-transform: capitalize; border: 1px solid rgba(255,255,255,0.2);
+            background: transparent; color: white; transition: all 0.3s;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-action:hover { background: white; color: black; border-color: white; }
+        .btn-action svg { width: 16px; height: 16px; }
+
+        /* --- Footer (Contact) --- */
+        .footer {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; position: relative;
+            padding-bottom: 60px;
+        }
+        .footer-cta {
+             font-family: 'Pixelify Sans', sans-serif; text-align: center;
+             line-height: 1; display: flex; flex-direction: column;
+             align-items: center; gap: 10px; margin-bottom: 50px;
+        }
+        .cta-line { display: block; font-size: clamp(50px, 10vw, 120px); text-transform: uppercase; }
+        /* QR Button Styles */
+        .qr-btn {
+            position: relative;
+            display: inline-block;
+            width: 220px;
+            height: 60px;
+            background: black;
+            text-decoration: none;
+            overflow: hidden;
+            transition: transform 0.3s;
+            z-index: 5;
+            /* Border for structure */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .qr-btn:hover {
+            transform: scale(1.05);
+            border-color: white;
+        }
+
+        #qr-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            opacity: 0.3; /* Subtle background noise */
+            transition: opacity 0.3s;
+        }
+        .qr-btn:hover #qr-canvas {
+            opacity: 0.8; /* More visible on hover */
+        }
+
+        .qr-content {
+            position: relative;
+            z-index: 2;
+            width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            pointer-events: none;
+        }
+
+        .qr-text {
+            font-family: 'Pixelify Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: white;
+            background: rgba(0,0,0,0.5); /* Legibility */
+            padding: 2px 8px;
+            text-shadow: 0 0 5px black;
+        }
+
+        /* QR Corners */
+        .qr-corner {
+            position: absolute;
+            width: 10px; height: 10px;
+            border: 2px solid white;
+            z-index: 3;
+            transition: all 0.3s;
+        }
+        .top-left { top: 0; left: 0; border-right: none; border-bottom: none; }
+        .top-right { top: 0; right: 0; border-left: none; border-bottom: none; }
+        .bottom-left { bottom: 0; left: 0; border-right: none; border-top: none; }
+        .bottom-right { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+        .qr-btn:hover .qr-corner {
+            width: 15px; height: 15px;
+            background: white; /* Fill corners on hover */
+        }
+
+        .footer-links {
+            position: absolute; bottom: 40px; width: 100%;
+            display: flex; justify-content: space-between; padding: 0 120px 0 60px;
+            font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
+            color: white; font-weight: 500;
+        }
+        .socials { display: flex; gap: 30px; }
+        .socials a { transition: color 0.3s; }
+        .socials a:hover { color: var(--accent); }
+
+        /* --- Marquee --- */
+        /* --- UFO Footer Marquee --- */
+        .ufo-footer-container {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .beam-container {
+            position: relative;
+            width: 300px;
+            height: 70px;
+            /* Trapezoid shape */
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            display: flex;
+            align-items: flex-end; /* Text at bottom */
+            justify-content: center;
+            padding-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .marquee-track {
+            display: flex;
+            gap: 20px;
+            width: fit-content;
+            z-index: 2;
+        }
+
+        .marquee-item {
+            font-family: 'Pixelify Sans', sans-serif; /* Pixel font matches reference */
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 5px cyan;
+            -webkit-text-stroke: 0px; /* Reset header style */
+        }
+        /* --- Local Time --- */
+        .location-time {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .location-time #local-time {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        /* --- Unified Mobile Responsiveness --- */
+        @media(max-width: 768px) {
+            /* General */
+            .container { padding-left: 20px; padding-right: 20px; }
+            nav { padding: 20px 20px; }
+            .logo { font-size: 18px; } /* Prevent overlap */
+            .project-section { padding: 40px 0; }
+            
+            /* Sidebar Nav -> Bottom Bar */
+            .sidebar-nav {
+                top: auto; bottom: 0; right: 0; transform: none;
+                flex-direction: row; justify-content: space-evenly; width: 100%;
+                background: rgba(0,0,0,0.9); backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.1);
+                z-index: 9999;
+            }
+            .sidebar-nav a { width: 44px; height: 44px; font-size: 20px; }
+            .sidebar-divider { width: 1px; height: 24px; margin: 0; }
+            .sidebar-nav a::after { display: none; }
+            body { padding-bottom: 80px; } /* Space for bottom nav */
+
+            /* Hero */
+            .hero { min-height: 50vh; padding-top: 100px; justify-content: center; }
+            .hero p.subtitle { font-size: 12px; letter-spacing: 2px; margin-bottom: 12px; }
+            .hero h1 { font-size: clamp(38px, 12vw, 60px); line-height: 1.1; margin-bottom: 20px; }
+            .hero-text { font-size: 1rem; margin-bottom: 30px; line-height: 1.6; color: rgba(255,255,255,0.8); }
+            .hero .btn-hero { padding: 14px 28px; font-size: 13px; }
+            
+            /* Project Cards */
+            .project-card { margin-bottom: 50px; border-radius: 12px; }
+            .project-card:hover { transform: none; box-shadow: none; }
+            .project-media { aspect-ratio: 16/11; }
+            .project-media img { object-position: center top; }
+            .project-card:hover .project-media img { transform: none; }
+            .project-body { padding: 24px 20px; }
+            .project-title { font-size: 1.6rem; margin-bottom: 12px; line-height: 1.25; }
+            .project-desc { font-size: 1.05rem; margin-bottom: 24px; line-height: 1.6; color: rgba(255,255,255,0.7); }
+            .project-actions { flex-direction: column; gap: 12px; width: 100%; }
+            .btn-action { 
+                width: 100%; justify-content: center; padding: 16px 20px; 
+                font-size: 15px; border-radius: 50px;
+            }
+
+            /* Footer */
+            .footer { min-height: auto; height: auto; padding: 60px 20px 140px; }
+            .footer-cta { margin-bottom: 40px; gap: 10px; }
+            .cta-line { font-size: clamp(32px, 10vw, 60px); }
+            .star-symbol { display: none; }
+            
+            .qr-btn { width: 180px; height: 50px; }
+            .qr-text { font-size: 16px; letter-spacing: 1px; }
+            
+            /* Footer links & marquee */
+            .footer-links { 
+                position: relative; bottom: auto; 
+                flex-direction: column; gap: 8px; align-items: center; 
+                padding: 40px 0 0; font-size: 12px; width: 100%;
+            }
+            .ufo-footer-container { 
+                position: relative; bottom: auto; left: auto; transform: none; 
+                width: 100%; margin-top: 40px;
+            }
+            .beam-container { width: 100%; height: 50px; padding-bottom: 10px; }
+            .marquee-track { gap: 15px; }
+            .marquee-item { font-size: 14px; letter-spacing: 2px; }
+        }
+
+        /* Extra small devices */
+        @media(max-width: 400px) {
+            .container, nav { padding-left: 16px; padding-right: 16px; }
+            .logo { font-size: 16px; }
+            .hero h1 { font-size: clamp(32px, 11vw, 48px); }
+            .project-body { padding: 20px 16px; }
+            .project-title { font-size: 1.4rem; }
+            .project-desc { font-size: 1rem; }
+            .btn-action { font-size: 14px; padding: 14px 16px; }
+            .cta-line { font-size: clamp(28px, 9vw, 48px); }
+            .footer { padding: 50px 16px 120px; }
+        }
+    </style>
 </head>
-<!-- Generated by src/build.mjs. Edit the source modules. -->
-<body><a class="skip" href="#main">Skip to content</a>
- <div class="sky" aria-hidden="true"><canvas id="field"></canvas></div><div class="cursor"></div>
- <header><div class="wrap bar"><a class="logo" href="/#home">Zahed Shaikh</a>
- <nav class="desktop" aria-label="Main"><a class="navlink" href="/projects.html#portfolio" >Projects</a>
-<a class="navlink" href="/#about" >About</a>
-<a class="navlink" href="/#achievements" >Achievements</a>
-<a class="navlink" href="#contact" >Contact</a></nav>
- <div class="controls js"><button class="round" id="motion" aria-label="Pause animation" title="Pause animation"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#pause"/></svg></button>
- <button class="round" data-open="menu" aria-haspopup="dialog" aria-label="Open navigation"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#menu"/></svg></button></div></div></header>
- <dialog id="menu" aria-label="Navigation"><div class="bar"><span class="eyebrow">[ Menu ]</span><button data-close class="round" aria-label="Close" autofocus><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button></div><nav aria-label="All sections"><a class="navlink" href="/#home" >Home</a>
-<a class="navlink" href="/projects.html#portfolio" >Projects</a>
-<a class="navlink" href="/#about" >About</a>
-<a class="navlink" href="/#experience-section" >Experience</a>
-<a class="navlink" href="/#achievements" >Achievements</a>
-<a class="navlink" href="/#learning-section" >Education</a>
-<a class="navlink" href="/#skills-section" >Skills</a>
-<a class="navlink" href="#contact" >Contact</a><a class="navlink" href="/projects.html" >Project archive</a></nav><div class="socials"><a class="round github" href="https://github.com/zahedshaikh-ai" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#github"/></svg></a>
-<a class="round linkedin" href="https://www.linkedin.com/in/zahed-shaikh/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#linkedin"/></svg></a>
-<a class="round peerlist" href="https://peerlist.io/zahedshaikhai" title="Peerlist" aria-label="Peerlist" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#peerlist"/></svg></a>
-<a class="round x" href="https://x.com/zahedshaikh_ai" title="X" aria-label="X" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#x"/></svg></a>
-<a class="round reddit" href="https://www.reddit.com/user/Own_Replacement_7234/" title="Reddit" aria-label="Reddit" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#reddit"/></svg></a>
-<a class="round mail" href="mailto:zahed8965@gmail.com" title="Email" aria-label="Email" ><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#mail"/></svg></a></div></dialog>
- <aside aria-label="Shortcuts"><div class="tracker" aria-hidden="true"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#rocket"/></svg></div>
- <a class="round" href="/#home" aria-label="Home" title="Home"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#home"/></svg></a>
-<a class="round" href="/projects.html#portfolio" aria-label="Projects" title="Projects"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#code"/></svg></a>
-<a class="round" href="/#about" aria-label="About" title="About"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#user"/></svg></a>
-<a class="round" href="/#achievements" aria-label="Achievements" title="Achievements"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#trophy"/></svg></a>
-<a class="round" href="#contact" aria-label="Contact" title="Contact"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#contact"/></svg></a>
- <div class="socials"><a class="round github" href="https://github.com/zahedshaikh-ai" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#github"/></svg></a>
-<a class="round linkedin" href="https://www.linkedin.com/in/zahed-shaikh/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#linkedin"/></svg></a>
-<a class="round peerlist" href="https://peerlist.io/zahedshaikhai" title="Peerlist" aria-label="Peerlist" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#peerlist"/></svg></a>
-<a class="round x" href="https://x.com/zahedshaikh_ai" title="X" aria-label="X" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#x"/></svg></a>
-<a class="round reddit" href="https://www.reddit.com/user/Own_Replacement_7234/" title="Reddit" aria-label="Reddit" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#reddit"/></svg></a>
-<a class="round mail" href="mailto:zahed8965@gmail.com" title="Email" aria-label="Email" ><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#mail"/></svg></a></div></aside>
-<main class="wrap" id="main" tabindex="-1"><section id="projects" class="intro"><p class="eyebrow">[ AI/ML Engineer ]</p><h1>My<br>Projects</h1>
- <p>Explore my work in machine learning, language processing and agentic AI, from early concepts to working web apps.</p>
- <a class="btn" href="#portfolio" >Explore ↓</a></section><section class="section" id="portfolio">
- <p class="eyebrow">[ Portfolio ]</p>
- <h2>Selected Projects</h2>
+<body>
 
- <div class="filters row js" role="group" aria-label="Filter projects"><button class="btn" data-filter="0" aria-pressed="true">All</button>
-<button class="btn" data-filter="1" aria-pressed="false">Artificial Intelligence</button>
-<button class="btn" data-filter="2" aria-pressed="false">Machine Learning</button>
-<button class="btn" data-filter="3" aria-pressed="false">Generative AI</button>
-<button class="btn" data-filter="4" aria-pressed="false">Data Science</button>
-<button class="btn" data-filter="5" aria-pressed="false">Web Applications</button></div>
- <p class="sr" id="count" role="status"></p>
- <div class="grid"><article class="card project reveal featured" data-groups="1 2 3 5">
-  <div class="cover"><img width="960" height="960" loading="lazy" alt="Silver DNA helix wrapping around the HealixAI emblem" src="/img/web/healixai-960.webp" srcset="/img/web/healixai-480.webp 480w, /img/web/healixai-720.webp 720w, /img/web/healixai-960.webp 960w" sizes="auto, (min-width: 75rem) 30vw, (min-width: 48rem) 45vw, 92vw"><span class="stamp">01 / Featured</span></div>
-  <div class="pad"><p class="eyebrow">Healthcare AI · Educational prototype</p><h3>HealixAI</h3><p>I built a symptom assessment prototype that combines machine learning with conversational AI to explain health information in everyday language.</p>
-    <ul class="tags "><li>Python</li>
-<li>Flask</li>
-<li>Scikit-learn</li>
-<li>Support Vector Classification</li>
-<li>Gemini API</li>
-<li>LangChain</li>
-<li>Pandas</li></ul>
-    <div class="row"><button class="btn primary js" data-open="detail-healixai" aria-haspopup="dialog">Details<span class="sr"> for HealixAI</span></button>
-      <a class="btn" href="https://healixai.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="btn" href="https://github.com/zahedshaikh-ai/HealixAI" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <noscript><a class="btn" href="/projects/healixai-case-study.html" >Case study</a></noscript></div>
+    <div id="home"></div>
 
-  </div></article>
-<article class="card project reveal " data-groups="1 3 5">
-  <div class="cover"><img width="960" height="960" loading="lazy" alt="Location beacon above a layered terrain map" src="/img/web/resq.svg"><span class="stamp">02</span></div>
-  <div class="pad"><p class="eyebrow">Disaster Response AI · Prototype</p><h3>ResQ AI</h3><p>I’m exploring how a map, incident reports and an AI assistant could help people understand local disaster information.</p>
-    <ul class="tags "><li>Python</li>
-<li>Flask</li>
-<li>Gemini API</li>
-<li>Leaflet</li>
-<li>SQLite</li>
-<li>Pydantic</li></ul>
-    <div class="row"><button class="btn primary js" data-open="detail-resq" aria-haspopup="dialog">Details<span class="sr"> for ResQ AI</span></button>
-      <a class="btn" href="https://github.com/zahedshaikh-ai/ResQ-AI" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </div>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar-nav">
+        <a href="index.html" aria-label="Home"><i class="fas fa-home"></i></a>
+        <a href="#projects" aria-label="Work"><i class="fas fa-code"></i></a>
+        <a href="#contact" aria-label="Contact"><i class="fas fa-envelope"></i></a>
+        
+        <div class="sidebar-divider"></div>
+        
+        <a href="https://github.com/zahedshaikh-ai" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/zahed-shaikh/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://x.com/ZahedShaik4205" target="_blank" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+            </svg>
+        </a>
+        <a href="https://peerlist.io/zahedshaikhai" target="_blank" aria-label="Peerlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 17.5V7.5H13C13.7956 7.5 14.5587 7.81607 15.1213 8.37868C15.6839 8.94129 16 9.70435 16 10.5C16 11.2956 15.6839 12.0587 15.1213 12.6213C14.5587 13.1839 13.7956 13.5 13 13.5H9"></path>
+                <path d="M12 3.25C19.4 3.25 21.25 5.1 21.25 12.5C21.25 19.9 19.4 21.75 12 21.75C4.6 21.75 2.75 19.9 2.75 12.5C2.75 5.1 4.6 3.25 12 3.25Z"></path>
+            </svg>
+        </a>
+    </div>
 
-  </div></article>
-<article class="card project reveal " data-groups="1">
-  <div class="cover"><img width="960" height="960" loading="lazy" alt="Connected message nodes orbiting a central assistant" src="/img/web/zaelix.svg"><span class="stamp">03</span></div>
-  <div class="pad"><p class="eyebrow">Agentic AI · Concept</p><h3>Zaelix AI</h3><p>I’m exploring how an AI assistant could organise communication and automate routine follow-up tasks.</p>
+    <!-- Background -->
+    <div id="webgl-container"></div>
 
-    <div class="row"><button class="btn primary js" data-open="detail-zaelix" aria-haspopup="dialog">Details<span class="sr"> for Zaelix AI</span></button>
+    <nav>
+        <div class="logo">ZAHED SHAIKH</div>
+    </nav>
 
-      </div>
+    <main>
+        <!-- Hero / Intro -->
+        <section class="hero" id="projects">
+            <div class="container">
+                <p class="subtitle">[ Selected Work ]</p>
+                <h1>MY<br>PROJECTS</h1>
+                <div class="hero-text">
+                    <p>A collection of my experiments and implementations in machine learning, natural language processing, and AI agent systems. Exploring the boundaries of intelligent systems.</p>
+                </div>
+                <a href="#portfolio" class="btn-hero">Explore ↓</a>
+            </div>
+        </section>
 
-  </div></article>
-<article class="card project reveal " data-groups="1 2 5">
-  <div class="cover"><img width="960" height="960" loading="lazy" alt="Illustration of a stack of résumés and a ranking panel" src="/img/web/resume-960.webp" srcset="/img/web/resume-480.webp 480w, /img/web/resume-720.webp 720w, /img/web/resume-960.webp 960w" sizes="auto, (min-width: 75rem) 30vw, (min-width: 48rem) 45vw, 92vw"><span class="stamp">04</span></div>
-  <div class="pad"><p class="eyebrow">Natural Language Processing</p><h3>AI Resume Ranking System</h3><p>I built a web app that compares multiple résumés with a job description and ranks them by textual relevance.</p>
-    <ul class="tags "><li>Python</li>
-<li>Flask</li>
-<li>Scikit-learn</li>
-<li>TF-IDF</li>
-<li>Cosine Similarity</li>
-<li>BM25</li></ul>
-    <div class="row"><button class="btn primary js" data-open="detail-resume" aria-haspopup="dialog">Details<span class="sr"> for AI Resume Ranking System</span></button>
-      <a class="btn" href="https://ai-resume-ranking-gapy.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="btn" href="https://github.com/zahedshaikh-ai/ai-resume-ranking" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <noscript><a class="btn" href="/projects/resume-screener-case-study.html" >Case study</a></noscript></div>
+        <!-- Projects List -->
+        <section class="project-section" id="portfolio">
+            <div class="container">
+                
+                <!-- Project 1: Healix AI -->
+                <article class="project-card">
+                    <figure class="project-media">
+                        <img src="img/HealixAI_studio.png" alt="Healix AI Project">
+                    </figure>
+                    <div class="project-body">
+                        <h2 class="project-title">Healix AI - Health Assistant</h2>
+                        <p class="project-desc">
+                            An AI-powered health diagnosis system that analyzes user symptoms through text or voice input to predict possible diseases with confidence levels. Developed to assist in preliminary diagnosis and health awareness.
+                        </p>
+                        <div class="project-actions">
+                            <a href="projects/healixai-case-study.html" class="btn-action">
+                                Read Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/zahedshaikh-ai/MediAI" target="_blank" class="btn-action">
+                                GitHub <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
-  </div></article>
-<article class="card project reveal " data-groups="1 2 5">
-  <div class="cover"><img width="960" height="960" loading="lazy" alt="Message analysis interface surrounded by message cards" src="/img/web/fraud-960.webp" srcset="/img/web/fraud-480.webp 480w, /img/web/fraud-720.webp 720w, /img/web/fraud-960.webp 960w" sizes="auto, (min-width: 75rem) 30vw, (min-width: 48rem) 45vw, 92vw"><span class="stamp">05</span></div>
-  <div class="pad"><p class="eyebrow">Machine Learning</p><h3>Fraud Message Detection System</h3><p>I trained a text classifier to flag potentially fraudulent messages based on patterns in their wording.</p>
-    <ul class="tags "><li>Python</li>
-<li>Flask</li>
-<li>Scikit-learn</li>
-<li>Natural Language Processing</li>
-<li>TF-IDF</li>
-<li>Logistic Regression</li></ul>
-    <div class="row"><button class="btn primary js" data-open="detail-fraud" aria-haspopup="dialog">Details<span class="sr"> for Fraud Message Detection System</span></button>
-      <a class="btn" href="https://fraud-detection-system-cmfk.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="btn" href="https://github.com/zahedshaikh-ai/Fraud-Detection-System" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <noscript><a class="btn" href="/projects/fraud-detection-case-study.html" >Case study</a></noscript></div>
+                <!-- Project 2: Customer Segmentation -->
+                <article class="project-card">
+                    <figure class="project-media">
+                        <img src="img/CSM_studio.png" alt="Customer Segmentation">
+                    </figure>
+                    <div class="project-body">
+                        <h2 class="project-title">Customer Segmentation</h2>
+                        <p class="project-desc">
+                            A clustering-based system that groups customers into meaningful segments to uncover behavior patterns and enable data-driven marketing strategies. Uses K-Means clustering for optimal segment identification.
+                        </p>
+                        <div class="project-actions">
+                            <a href="projects/customer-segmentation-case-study.html" class="btn-action">
+                                Read Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/zahedshaikh-ai/Customer-Segmentation-with-K-Means" target="_blank" class="btn-action">
+                                GitHub <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
-  </div></article>
-<article class="card project reveal " data-groups="2 4 5">
-  <div class="cover"><img width="960" height="960" loading="lazy" alt="Customer segmentation dashboard showing a cluster plot" src="/img/web/customer-960.webp" srcset="/img/web/customer-480.webp 480w, /img/web/customer-720.webp 720w, /img/web/customer-960.webp 960w" sizes="auto, (min-width: 75rem) 30vw, (min-width: 48rem) 45vw, 92vw"><span class="stamp">06</span></div>
-  <div class="pad"><p class="eyebrow">Data Science</p><h3>Customer Segmentation</h3><p>I built a Streamlit app that groups customers by spending patterns and demographic characteristics using K-Means clustering.</p>
-    <ul class="tags "><li>Python</li>
-<li>Streamlit</li>
-<li>Pandas</li>
-<li>Scikit-learn</li>
-<li>K-Means Clustering</li></ul>
-    <div class="row"><button class="btn primary js" data-open="detail-customer" aria-haspopup="dialog">Details<span class="sr"> for Customer Segmentation</span></button>
-      <a class="btn" href="https://segmentai.streamlit.app/" target="_blank" rel="noopener noreferrer">Streamlit demo ↗</a><a class="btn" href="https://github.com/zahedshaikh-ai/Customer-Segmentation-with-K-Means" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <noscript><a class="btn" href="/projects/customer-segmentation-case-study.html" >Case study</a></noscript></div>
+                <!-- Project 3: Fraud Detection -->
+                <article class="project-card">
+                    <figure class="project-media">
+                        <img src="img/FDS_studio.png" alt="Fraud Detection">
+                    </figure>
+                    <div class="project-body">
+                        <h2 class="project-title">Fraud Detection System</h2>
+                        <p class="project-desc">
+                            A robust machine learning solution that detects and filters fraudulent, spam, and phishing messages to enhance digital communication safety. Trained on large datasets to minimize false positives.
+                        </p>
+                        <div class="project-actions">
+                            <a href="projects/fraud-detection-case-study.html" class="btn-action">
+                                Read Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/zahedshaikh-ai/Fraud-Detection-System" target="_blank" class="btn-action">
+                                GitHub <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
-  </div></article></div>
- <dialog id="detail-healixai" aria-labelledby="title-healixai">
-    <div class="bar"><span class="eyebrow">[ Project 01 ]</span><button data-close class="round" aria-label="Close" autofocus><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button></div><div class="pad"><p class="eyebrow">Healthcare AI · Educational prototype</p><h2 id="title-healixai">HealixAI</h2><p>I built a symptom assessment prototype that combines machine learning with conversational AI to explain health information in everyday language.</p><section  class="part "><div><h3>The challenge</h3><p>People describe symptoms in many ways, while a classifier expects a fixed vocabulary. A second challenge is evaluating the model when similar examples may appear in both training and test data.</p></div></section>
-    <section  class="part "><div><h3>My approach</h3><p>I match user descriptions to known symptoms, encode them as features and run a support vector classifier. A Gemini assistant handles follow-up questions. The output is for education only and cannot diagnose a condition or replace medical care.</p><ul class="tags "><li>Python</li>
-<li>Flask</li>
-<li>Scikit-learn</li>
-<li>Support Vector Classification</li>
-<li>Gemini API</li>
-<li>LangChain</li>
-<li>Pandas</li></ul></div></section>
-    <section  class="part "><div><h3>Key features</h3><ul><li>Natural language symptom matching and symptom-based assessment</li>
-<li>Educational explanations and severity information</li>
-<li>Conversational follow-up with Gemini and LangChain</li></ul></div></section>
-    <section  class="part "><div><h3>Research presentation</h3><p>My NTPC 2026 presentation examined leakage-aware evaluation and feature-space analysis for symptom-based classification. The research focused on evaluation methods and made no claim of clinical validation.</p></div></section>
-    <figure><img width="1280" height="800" loading="lazy" src="/img/web/healixai-screen.webp" alt="HealixAI landing page with links to the symptom assessment"><figcaption>HealixAI · Application screenshot</figcaption></figure>
+                <!-- Project 4: Resume Ranker -->
+                <article class="project-card">
+                    <figure class="project-media">
+                        <img src="img/RSS_studio.png" alt="Resume Ranker">
+                    </figure>
+                    <div class="project-body">
+                        <h2 class="project-title">AI Resume Ranker</h2>
+                        <p class="project-desc">
+                            A recruitment-focused tool that uses NLP and ML to analyze resumes and automatically rank candidates based on job relevance. Streamlines the hiring process by surfacing top talent instantly.
+                        </p>
+                        <div class="project-actions">
+                            <a href="projects/resume-screener-case-study.html" class="btn-action">
+                                Read Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/zahedshaikh-ai/ai-resume-ranking" target="_blank" class="btn-action">
+                                GitHub <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
-    <div class="row"><a class="btn" href="/projects/healixai-case-study.html" >Case study</a><a class="btn" href="https://healixai.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="btn" href="https://github.com/zahedshaikh-ai/HealixAI" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></dialog>
-<dialog id="detail-resq" aria-labelledby="title-resq">
-    <div class="bar"><span class="eyebrow">[ Project 02 ]</span><button data-close class="round" aria-label="Close" autofocus><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button></div><div class="pad"><p class="eyebrow">Disaster Response AI · Prototype</p><h2 id="title-resq">ResQ AI</h2><p>I’m exploring how a map, incident reports and an AI assistant could help people understand local disaster information.</p><section  class="part "><div><h3>The challenge</h3><p>Incident updates, local conditions and preparedness information often appear in separate places, making it hard to see how they relate.</p></div></section>
-    <section  class="part "><div><h3>My approach</h3><p>The Flask prototype brings together a Leaflet map, incident records and a Gemini chat route. The aim is to explore location-based preparedness guidance. It is an experimental interface with no emergency dispatch service.</p><ul class="tags "><li>Python</li>
-<li>Flask</li>
-<li>Gemini API</li>
-<li>Leaflet</li>
-<li>SQLite</li>
-<li>Pydantic</li></ul></div></section>
-    <section  class="part "><div><h3>Key features</h3><ul><li>Map interface and weather endpoint</li>
-<li>Incident reporting, search and status history in the prototype API</li>
-<li>Experimental AI assistance for disaster information</li></ul></div></section>
+            </div>
+        </section>
 
+        <!-- Footer / Contact -->
+        <section class="footer" id="contact">
+            <div class="footer-cta" aria-label="We can talk now">
+                <span class="cta-line reveal-text">LET'S BUILD</span>
+                <span class="cta-line reveal-text" style="color:var(--accent)">THE FUTURE</span>
+            </div>
+            
+            <a href="https://calendar.app.google/okW6aag7DFm9AdXw7" target="_blank" class="qr-btn reveal-btn" id="qr-contact-btn">
+                <canvas id="qr-canvas"></canvas>
+                <div class="qr-content">
+                    <span class="qr-text">CONTACT ME</span>
+                </div>
+                <!-- Decorative Corners -->
+                <span class="qr-corner top-left"></span>
+                <span class="qr-corner top-right"></span>
+                <span class="qr-corner bottom-left"></span>
+                <span class="qr-corner bottom-right"></span>
+            </a>
 
+            <div class="footer-links">
+                <div>© 2026 Zahed Shaikh</div>
+                <div class="location-time">
+                    <span>📍 India •</span>
+                    <span id="local-time"></span>
+                </div>
+            </div>
 
-    <div class="row"><a class="btn" href="https://github.com/zahedshaikh-ai/ResQ-AI" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></dialog>
-<dialog id="detail-zaelix" aria-labelledby="title-zaelix">
-    <div class="bar"><span class="eyebrow">[ Project 03 ]</span><button data-close class="round" aria-label="Close" autofocus><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button></div><div class="pad"><p class="eyebrow">Agentic AI · Concept</p><h2 id="title-zaelix">Zaelix AI</h2><p>I’m exploring how an AI assistant could organise communication and automate routine follow-up tasks.</p><section  class="part "><div><h3>The challenge</h3><p>Keeping track of messages and deciding what needs a response can interrupt focused work.</p></div></section>
-    <section  class="part "><div><h3>My approach</h3><p>I’m investigating how an agent could break a communication task into steps and leave the final decision with the user.</p></div></section>
-    <section  class="part "><div><h3>Areas of exploration</h3><ul><li>Organising incoming messages</li>
-<li>Planning multi-step tasks</li>
-<li>Keeping users in control of communication</li></ul></div></section>
+            <!-- UFO Footer Marquee -->
+            <div class="ufo-footer-container">
+                <div class="beam-container">
 
+                    <div class="marquee-track">
+                        <!-- Content will be injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <script>
+        const isMobile = window.innerWidth <= 768;
 
-    <div class="row"></div></div></dialog>
-<dialog id="detail-resume" aria-labelledby="title-resume">
-    <div class="bar"><span class="eyebrow">[ Project 04 ]</span><button data-close class="round" aria-label="Close" autofocus><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button></div><div class="pad"><p class="eyebrow">Natural Language Processing</p><h2 id="title-resume">AI Resume Ranking System</h2><p>I built a web app that compares multiple résumés with a job description and ranks them by textual relevance.</p><section  class="part "><div><h3>The challenge</h3><p>Comparing a batch of documents against the same description takes time, especially when the documents use different formats.</p></div></section>
-    <section  class="part "><div><h3>My approach</h3><p>I extract the text from each upload and combine TF-IDF cosine similarity with BM25 to rank matches. The ranking measures wording overlap. A reviewer still needs to assess each person’s qualifications.</p><ul class="tags "><li>Python</li>
-<li>Flask</li>
-<li>Scikit-learn</li>
-<li>TF-IDF</li>
-<li>Cosine Similarity</li>
-<li>BM25</li></ul></div></section>
-    <section  class="part "><div><h3>Key features</h3><ul><li>Multiple PDF, DOCX and plain text uploads</li>
-<li>Ranked results for one job description</li>
-<li>In-browser document previews</li></ul></div></section>
+        // --- 1. Three.js Background (Asteroids) ---
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x050505, 0.035); 
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isMobile });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('webgl-container').appendChild(renderer.domElement);
 
-    <figure><img width="1280" height="800" loading="lazy" src="/img/web/resume-screen.webp" alt="Job description and résumé upload fields"><figcaption>AI Resume Ranking System · Application screenshot</figcaption></figure>
+        const asteroids = [];
+        const geometry = new THREE.IcosahedronGeometry(1, 0); 
+        const material = new THREE.MeshStandardMaterial({ color: 0x333333, flatShading: true, roughness: 0.8, metalness: 0.2 });
 
-    <div class="row"><a class="btn" href="/projects/resume-screener-case-study.html" >Case study</a><a class="btn" href="https://ai-resume-ranking-gapy.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="btn" href="https://github.com/zahedshaikh-ai/ai-resume-ranking" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></dialog>
-<dialog id="detail-fraud" aria-labelledby="title-fraud">
-    <div class="bar"><span class="eyebrow">[ Project 05 ]</span><button data-close class="round" aria-label="Close" autofocus><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button></div><div class="pad"><p class="eyebrow">Machine Learning</p><h2 id="title-fraud">Fraud Message Detection System</h2><p>I trained a text classifier to flag potentially fraudulent messages based on patterns in their wording.</p><section  class="part "><div><h3>The challenge</h3><p>Suspicious messages can resemble ordinary notifications. Reading a message alone may leave people uncertain about what to check.</p></div></section>
-    <section  class="part "><div><h3>My approach</h3><p>I use TF-IDF to represent the text and logistic regression to classify it. Flask exposes the pipeline through a web form and a JSON endpoint. A label is a signal for review and cannot establish that a message is safe.</p><ul class="tags "><li>Python</li>
-<li>Flask</li>
-<li>Scikit-learn</li>
-<li>Natural Language Processing</li>
-<li>TF-IDF</li>
-<li>Logistic Regression</li></ul></div></section>
-    <section  class="part "><div><h3>Key features</h3><ul><li>Single-message text analysis</li>
-<li>Reusable text classification pipeline</li>
-<li>Web interface and JSON response</li></ul></div></section>
+        for (let i = 0; i < (isMobile ? 25 : 60); i++) {
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.position.x = (Math.random() - 0.5) * 50;
+            mesh.position.y = (Math.random() - 0.5) * 50;
+            mesh.position.z = -10 - Math.random() * 50; 
+            const scale = Math.random() * 0.8 + 0.2;
+            mesh.scale.set(scale, scale, scale);
+            mesh.userData = { rotX: (Math.random() - 0.5) * 0.01, rotY: (Math.random() - 0.5) * 0.01 };
+            scene.add(mesh);
+            asteroids.push(mesh);
+        }
 
-    <figure><img width="1280" height="800" loading="lazy" src="/img/web/fraud-screen.webp" alt="FraudGuard message analysis form"><figcaption>Fraud Message Detection System · Application screenshot</figcaption></figure>
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+        const pointLight = new THREE.PointLight(0xffffff, 1);
+        pointLight.position.set(10, 10, 10);
+        scene.add(pointLight);
 
-    <div class="row"><a class="btn" href="/projects/fraud-detection-case-study.html" >Case study</a><a class="btn" href="https://fraud-detection-system-cmfk.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="btn" href="https://github.com/zahedshaikh-ai/Fraud-Detection-System" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></dialog>
-<dialog id="detail-customer" aria-labelledby="title-customer">
-    <div class="bar"><span class="eyebrow">[ Project 06 ]</span><button data-close class="round" aria-label="Close" autofocus><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button></div><div class="pad"><p class="eyebrow">Data Science</p><h2 id="title-customer">Customer Segmentation</h2><p>I built a Streamlit app that groups customers by spending patterns and demographic characteristics using K-Means clustering.</p><section  class="part "><div><h3>The challenge</h3><p>A single average can obscure groups of customers with different purchasing patterns. The groups also depend on which attributes an analyst chooses.</p></div></section>
-    <section  class="part "><div><h3>My approach</h3><p>I let users select numeric features and adjust the cluster count, then plot the resulting groups so they can compare different choices.</p><ul class="tags "><li>Python</li>
-<li>Streamlit</li>
-<li>Pandas</li>
-<li>Scikit-learn</li>
-<li>K-Means Clustering</li></ul></div></section>
-    <section  class="part "><div><h3>Key features</h3><ul><li>Sample customer data or CSV upload</li>
-<li>Interactive feature selection and cluster count</li>
-<li>Scatter plot and CSV export of labelled groups</li></ul></div></section>
+        camera.position.z = 5; 
+        let mouseX = 0, mouseY = 0;
+        if (!isMobile) {
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth) - 0.5;
+                mouseY = (e.clientY / window.innerHeight) - 0.5;
+            });
+        }
 
-    <figure><img width="1280" height="800" loading="lazy" src="/img/web/customer-screen.webp" alt="Streamlit dashboard with feature selection, cluster count and a sample customer data preview"><figcaption>Customer Segmentation · Application screenshot</figcaption></figure>
-    <p>The Streamlit demo may sleep between visits. Use its wake-up button and allow time for the app to load.</p>
-    <div class="row"><a class="btn" href="/projects/customer-segmentation-case-study.html" >Case study</a><a class="btn" href="https://segmentai.streamlit.app/" target="_blank" rel="noopener noreferrer">Streamlit demo ↗</a><a class="btn" href="https://github.com/zahedshaikh-ai/Customer-Segmentation-with-K-Means" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></dialog>
- </section>
-<section id="contact" class="section contact">
- <h2 class="reveal">Let’s build<br><span>the future</span></h2>
- <div class="row"><a class="btn qr" href="https://calendar.app.google/okW6aag7DFm9AdXw7" target="_blank" rel="noopener noreferrer">Schedule a call ↗</a><a class="btn" href="mailto:zahed8965@gmail.com" >Email me</a></div>
- <div class="socials"><a class="round github" href="https://github.com/zahedshaikh-ai" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#github"/></svg></a>
-<a class="round linkedin" href="https://www.linkedin.com/in/zahed-shaikh/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#linkedin"/></svg></a>
-<a class="round peerlist" href="https://peerlist.io/zahedshaikhai" title="Peerlist" aria-label="Peerlist" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#peerlist"/></svg></a>
-<a class="round x" href="https://x.com/zahedshaikh_ai" title="X" aria-label="X" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#x"/></svg></a>
-<a class="round reddit" href="https://www.reddit.com/user/Own_Replacement_7234/" title="Reddit" aria-label="Reddit" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#reddit"/></svg></a>
-<a class="round mail" href="mailto:zahed8965@gmail.com" title="Email" aria-label="Email" ><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#mail"/></svg></a></div>
- <form action="mailto:zahed8965@gmail.com" class="js">
- <h3>Write to me</h3>
- <p id="hint">Open a draft in your email app, then review and send it there.</p>
- <div class="fields">
- <label>Name<input required name="name" autocomplete="name" maxlength="80" pattern=".*\S.*"></label>
- <label>Email<input required type="email" name="email" autocomplete="email" maxlength="180"></label></div>
- <label>Message<textarea required name="message" rows="4" maxlength="1000"></textarea></label>
- <button class="btn primary" aria-describedby="hint">Open email draft ↗</button>
- <p role="status"></p></form><div class="greetings" aria-hidden="true"><span>Hello · Hola · Bonjour · Namaste · Ciao · Konnichiwa · Guten Tag · Salam · Hello · Hola · Bonjour · Namaste · Ciao · Konnichiwa · Guten Tag · Salam · </span></div></section></main>
-<footer class="wrap"><span>© 2026 Zahed Shaikh</span><div class="socials"><a class="round github" href="https://github.com/zahedshaikh-ai" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#github"/></svg></a>
-<a class="round linkedin" href="https://www.linkedin.com/in/zahed-shaikh/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#linkedin"/></svg></a>
-<a class="round peerlist" href="https://peerlist.io/zahedshaikhai" title="Peerlist" aria-label="Peerlist" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#peerlist"/></svg></a>
-<a class="round x" href="https://x.com/zahedshaikh_ai" title="X" aria-label="X" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#x"/></svg></a>
-<a class="round reddit" href="https://www.reddit.com/user/Own_Replacement_7234/" title="Reddit" aria-label="Reddit" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#reddit"/></svg></a>
-<a class="round mail" href="mailto:zahed8965@gmail.com" title="Email" aria-label="Email" ><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#mail"/></svg></a></div>
-<div>Chhatrapati Sambhajinagar, Maharashtra, India<br><span id="local-time"></span></div></footer>
-</body></html>
+        function animate() {
+            requestAnimationFrame(animate);
+            asteroids.forEach(asteroid => {
+                asteroid.rotation.x += asteroid.userData.rotX;
+                asteroid.rotation.y += asteroid.userData.rotY;
+            });
+            camera.position.x += (mouseX * 5 - camera.position.x) * 0.05;
+            camera.position.y += (-mouseY * 5 - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // --- 3. Magnetic Buttons ---
+        if (!isMobile) {
+            const magneticBtns = document.querySelectorAll('.hero-btn, .contact-btn, .btn-action');
+            magneticBtns.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3 });
+                });
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, duration: 0.3 });
+                });
+            });
+        }
+
+        // --- 5. Footer Reveal ---
+        const footerObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    gsap.fromTo('.reveal-text', 
+                        { y: 50, opacity: 0 },
+                        { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out' }
+                    );
+                    gsap.fromTo('.reveal-btn', 
+                        { scale: 0.5, opacity: 0 },
+                        { scale: 1, opacity: 1, duration: 0.5, delay: 0.5, ease: 'back.out(1.7)' }
+                    );
+                    footerObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        const footerSection = document.querySelector('.footer');
+        if(footerSection) footerObserver.observe(footerSection);
+
+        // --- 6. Local Time ---
+        function updateTime() {
+            const now = new Date();
+
+            const time = now.toLocaleTimeString("en-IN", {
+                timeZone: "Asia/Kolkata",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            });
+
+            document.getElementById("local-time").textContent = `${time} IST`;
+        }
+
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // --- 7. Footer Marquee Animation ---
+        const marqueeTrack = document.querySelector('.marquee-track');
+        if (marqueeTrack) {
+            const greetings = ["Hello", "Hola", "Bonjour", "Namaste", "Ciao", "Konnichiwa", "Guten_Tag", "Salam", "Zdravstvuyte", "Anyoung"];
+            
+            // 1. Create a single set of spans
+            const createSpans = () => greetings.map(text => `<span class="marquee-item">${text}</span>`).join('');
+            
+            // 2. Inject double content for seamless loop (Original + Duplicate)
+            marqueeTrack.innerHTML = createSpans() + createSpans() + createSpans() + createSpans(); // Repeat 4 times to ensure width
+
+            // 3. Animate
+            // Move -25% (1 unit out of 4) to create seamless loop
+            gsap.fromTo(marqueeTrack, 
+                { xPercent: 0 },
+                { xPercent: -25, duration: 30, ease: "none", repeat: -1 }
+            );
+        }
+
+        // --- 9. Animated QR Button Logic ---
+        const initQRButton = () => {
+            const canvas = document.getElementById('qr-canvas');
+            if(!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let cols, rows;
+            const size = 6; // pixel block size
+            
+            const resize = () => {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                width = rect.width;
+                height = rect.height;
+                canvas.width = width;
+                canvas.height = height;
+                cols = Math.ceil(width / size);
+                rows = Math.ceil(height / size);
+            };
+            resize();
+            window.addEventListener('resize', resize);
+
+            let frame = 0;
+            const animateQR = () => {
+                requestAnimationFrame(animateQR);
+                frame++;
+                
+                // Update speed based on hover state
+                const isHovering = canvas.parentElement.matches(':hover');
+                const speed = isHovering ? 2 : 10; // Fast on hover, slow on idle
+
+                if (frame % speed === 0) {
+                    ctx.clearRect(0, 0, width, height);
+                    ctx.fillStyle = '#ffffff'; // White pixels
+
+                    for (let r = 0; r < rows; r++) {
+                        for (let c = 0; c < cols; c++) {
+                            const threshold = isHovering ? 0.3 : 0.1; 
+                            if (Math.random() < threshold) {
+                                ctx.fillRect(c * size, r * size, size - 1, size - 1);
+                            }
+                        }
+                    }
+                }
+            };
+            animateQR();
+        };
+        initQRButton();
+
+    </script>
+</body>
+</html>
